@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=51">
 </head>
 <body>
 
@@ -51,7 +51,16 @@
 
       <p class="hero-tagline">My PhD is partly funded by the UN-ETH Partnership, a research initiative between the UN and ETH that sponsors <a href="https://css.ethz.ch/en/research/phd-projects/re.html" target="_blank" rel="noopener">graduate programs embedded within the United Nations</a>. Thanks to this, I get to spend research periods at the UN, working on practical machine learning problems that address the broader global challenges of the organization.</p>
 
-      <a href="#publications" class="btn btn-pill btn-black">EXPLORE PUBLICATIONS</a>
+      <span class="cta-wrap">
+        <a href="#publications" class="btn btn-pill btn-black">EXPLORE PUBLICATIONS</a>
+        <svg class="cta-rays" viewBox="0 0 234 50" fill="none" aria-hidden="true">
+          <path transform="translate(28 30) rotate(24) scale(1.35)" d="M0.4,-15 C3.6,-7 3.4,6 0.2,15.5 C-3.2,6.5 -3.4,-6.5 0.4,-15 Z M0.6,-11 C1.8,-4 1.6,5 0.3,11"/>
+          <path transform="translate(74 26) rotate(12) scale(1.24)" d="M0.4,-15 C3.6,-7 3.4,6 0.2,15.5 C-3.2,6.5 -3.4,-6.5 0.4,-15 Z M0.6,-11 C1.8,-4 1.6,5 0.3,11"/>
+          <path transform="translate(118 28) rotate(0) scale(1.42)" d="M0.4,-15 C3.6,-7 3.4,6 0.2,15.5 C-3.2,6.5 -3.4,-6.5 0.4,-15 Z M0.6,-11 C1.8,-4 1.6,5 0.3,11"/>
+          <path transform="translate(162 26) rotate(-11) scale(1.28)" d="M0.4,-15 C3.6,-7 3.4,6 0.2,15.5 C-3.2,6.5 -3.4,-6.5 0.4,-15 Z M0.6,-11 C1.8,-4 1.6,5 0.3,11"/>
+          <path transform="translate(206 29) rotate(-23) scale(1.35)" d="M0.4,-15 C3.6,-7 3.4,6 0.2,15.5 C-3.2,6.5 -3.4,-6.5 0.4,-15 Z M0.6,-11 C1.8,-4 1.6,5 0.3,11"/>
+        </svg>
+      </span>
     </div>
 
     <div class="hero-media">
@@ -178,7 +187,7 @@
             <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
             <text class="pt-ask" mask="url(#ptAskMask3)"><textPath href="#ptArc3" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
           </svg>
-          <p class="pub-thought-text">Should unigram and contextual surprisal come from the same language model?</p>
+          <p class="pub-thought-text">How can we estimate the marginal frequency of words under a language model?</p>
           <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
           <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
             <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
@@ -196,7 +205,7 @@
               </defs>
               <text class="pt-ask" mask="url(#psMask7)"><textPath href="#psArc7" startOffset="50%" text-anchor="middle">The goal</textPath></text>
             </svg>
-            <p class="ps-text"><span>Re-estimate unigram surprisal from mGPT itself and test how it explains gaze durations in 11 languages (MECO).</span></p>
+            <p class="ps-text"><span>Derive word frequency and in-context predictability from the same language model, for a more principled test of what drives human processing effort.</span></p>
           </div>
           <div class="pub-step ps-2" style="--d:0.4s">
             <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
@@ -209,7 +218,7 @@
               </defs>
               <text class="pt-ask" mask="url(#psMask8)"><textPath href="#psArc8" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
             </svg>
-            <p class="ps-text"><span>We sample strings from the model and marginalize over the next token: a Monte Carlo estimator with 10–13× lower variance.</span></p>
+            <p class="ps-text"><span>We sample strings from the model and marginalize the next-word probability at each prefix.</span></p>
           </div>
           <div class="pub-step ps-3" style="--d:0.8s">
             <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
@@ -222,7 +231,7 @@
               </defs>
               <text class="pt-ask" mask="url(#psMask9)"><textPath href="#psArc9" startOffset="50%" text-anchor="middle">The results</textPath></text>
             </svg>
-            <p class="ps-text"><span>Model-consistent estimates fit gaze durations significantly better than corpus counts, and frequency still beats context.</span></p>
+            <p class="ps-text"><span>An estimator with 10–13× lower variance and a better fit to proxies of human language processing (i.e., reading-time measures).</span></p>
           </div>
         </div>
         <p class="pub-title"><a href="https://arxiv.org/abs/2610.18414" target="_blank" rel="noopener">Revisiting the Estimation of Unigram Surprisal in Computational Psycholinguistics</a></p>
@@ -308,7 +317,7 @@
             <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
             <text class="pt-ask" mask="url(#ptAskMask4)"><textPath href="#ptArc4" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
           </svg>
-          <p class="pub-thought-text">Can A* search teach small language models to write correct, non-redundant proofs?</p>
+          <p class="pub-thought-text">Can A* search teach small language models to execute deductive reasoning more efficiently?</p>
           <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
           <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
             <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
@@ -326,7 +335,7 @@
               </defs>
               <text class="pt-ask" mask="url(#psMask10)"><textPath href="#psArc10" startOffset="50%" text-anchor="middle">The goal</textPath></text>
             </svg>
-            <p class="ps-text"><span>Generate full natural-language proofs on ProofWriter and DeepRD, where every step must be valid and efficiency counts.</span></p>
+            <p class="ps-text"><span>Teach models to reach a goal theorem from its axioms along the shortest valid chain of deductions.</span></p>
           </div>
           <div class="pub-step ps-2" style="--d:0.4s">
             <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
@@ -339,7 +348,7 @@
               </defs>
               <text class="pt-ask" mask="url(#psMask11)"><textPath href="#psArc11" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
             </svg>
-            <p class="ps-text"><span>We turn A* search traces into proof steps for fine-tuning, then run reinforcement learning (GRPO) with A*-informed rewards.</span></p>
+            <p class="ps-text"><span>We formalize deductive reasoning as logic programming on hypergraphs, and turn different exploration algorithms on the graph into reasoning traces the model can learn from.</span></p>
           </div>
           <div class="pub-step ps-3" style="--d:0.8s">
             <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
@@ -352,7 +361,7 @@
               </defs>
               <text class="pt-ask" mask="url(#psMask12)"><textPath href="#psArc12" startOffset="50%" text-anchor="middle">The results</textPath></text>
             </svg>
-            <p class="ps-text"><span>Llama-3.2-3B goes from ~0% to 93.5% accuracy on ProofWriter, beating DeepSeek-V3.2 (79.6%) with in-context learning.</span></p>
+            <p class="ps-text"><span>A recipe for efficient reasoning: fine-tune on A* traces with a useful but imperfect heuristic, then refine with reinforcement learning.</span></p>
           </div>
         </div>
         <p class="pub-title"><a href="https://arxiv.org/abs/2605.24597" target="_blank" rel="noopener">Learning to Reason Efficiently with A* Post-Training</a></p>
@@ -625,6 +634,6 @@
   <script>
     window.addEventListener("load", () => window.renderMathInElement?.(document.body, { delimiters: [{ left: "\\(", right: "\\)", display: false }] }));
   </script>
-  <script src="script.js?v=39"></script>
+  <script src="script.js?v=51"></script>
 </body>
 </html>

@@ -36,6 +36,30 @@ button { font: inherit; border: none; background: none; cursor: pointer; }
 .btn-red { background: var(--red); color: #fff; }
 .btn-black { background: var(--black); color: #fff; }
 
+/* Hand-drawn red rays fanning out under the publications button */
+.cta-wrap {
+  position: relative;
+  display: inline-block;
+}
+.cta-rays {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  width: 100%;
+  min-width: 234px;
+  height: 50px;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+.cta-rays path {
+  stroke: var(--red);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: rgba(232, 57, 43, 0.18);
+}
+
 /* Page wrap (shared rule that spans hero + publications) */
 .page-wrap {
   position: relative;
@@ -301,9 +325,40 @@ button { font: inherit; border: none; background: none; cursor: pointer; }
   stroke-linejoin: round;
 }
 .pub-q circle { fill: var(--red); }
-.pubs-list li:nth-child(odd) .pub-q { transform: rotate(-9deg); }
-.pubs-list li:nth-child(even) .pub-q { transform: rotate(7deg); }
-.pubs-list li:nth-child(3n) .pub-q { transform: rotate(-3deg) scale(0.95); }
+/* Each "?" has its own tilt and every few seconds gives a little wobble,
+   staggered row by row; hovering makes it wiggle */
+.pub-q {
+  --tilt: -9deg;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 85%;
+  animation: q-wobble 4.2s ease-in-out infinite;
+}
+.pubs-list li:nth-child(even) .pub-q { --tilt: 7deg; }
+.pubs-list li:nth-child(3n) .pub-q { --tilt: -3deg; }
+.pubs-list li:nth-child(1) .pub-q { animation-delay: 0s; }
+.pubs-list li:nth-child(2) .pub-q { animation-delay: 0.5s; }
+.pubs-list li:nth-child(3) .pub-q { animation-delay: 1s; }
+.pubs-list li:nth-child(4) .pub-q { animation-delay: 1.5s; }
+.pubs-list li:nth-child(5) .pub-q { animation-delay: 2s; }
+.pubs-list li:nth-child(6) .pub-q { animation-delay: 2.5s; }
+.pubs-list li:nth-child(7) .pub-q { animation-delay: 3s; }
+.pubs-list li:nth-child(8) .pub-q { animation-delay: 3.5s; }
+@keyframes q-wobble {
+  0%, 76%, 100% { transform: rotate(var(--tilt)); }
+  82% { transform: rotate(calc(var(--tilt) - 14deg)) translateY(-2px); }
+  88% { transform: rotate(calc(var(--tilt) + 10deg)); }
+  94% { transform: rotate(calc(var(--tilt) - 4deg)); }
+}
+.has-thought .pub-q:hover {
+  animation: q-wiggle 0.45s ease-in-out infinite;
+}
+@keyframes q-wiggle {
+  0%, 100% { transform: rotate(var(--tilt)) scale(1.15); }
+  50% { transform: rotate(calc(var(--tilt) + 12deg)) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-q { animation: none !important; }
+}
 
 /* Click the "?" -> a line draws out of it and ends in a thought cloud */
 .has-thought .pub-q { cursor: pointer; }
