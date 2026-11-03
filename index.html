@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francesco Ignazio Re</title>
+<meta name="description" content="Francesco Ignazio Re — PhD student at the ETH Zurich Machine Learning Institute working on statistical estimation for language models and probabilistic modelling.">
+<meta property="og:title" content="Francesco Ignazio Re">
+<meta property="og:description" content="PhD student at the ETH Zurich Machine Learning Institute.">
+<meta property="og:image" content="https://francescoignaziore.github.io/assets/francesco.jpeg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e8392b'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23fff'%3EFR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css?v=38">
+</head>
+<body>
+
+  <div class="page-wrap">
+
+  <!-- Hero -->
+  <main class="hero">
+
+    <div class="hero-copy">
+      <div class="hero-badge">
+        <span class="star">✦</span>
+        <span>Hello! My name is</span>
+      </div>
+
+      <h1 class="hero-headline">
+        Francesco Ignazio Re
+      </h1>
+
+      <p class="hero-tagline">I am a PhD student in the <a href="https://ml.inf.ethz.ch/the-institute/history.html" target="_blank" rel="noopener">Machine Learning Institute</a> at ETH Zurich, advised by <a href="https://rycolab.io/" target="_blank" rel="noopener">Ryan Cotterell</a> and <a href="https://css.ethz.ch/en/center/people/wenger-andreas.html" target="_blank" rel="noopener">Andreas Wenger</a>.</p>
+
+      <p class="research-intro">I enjoy collaborative research that connects methods with applications, with a particular focus on:</p>
+
+      <ul class="research-list">
+        <li>
+          <strong>Statistical estimation for language models:</strong>
+          <p>Developing variance-reduction methods to improve estimation precision and computational efficiency, with applications to AI safety, watermark detection and cognitive modelling.</p>
+        </li>
+        <li>
+          <strong>Probabilistic modelling and forecasting:</strong>
+          <p>Developing spatiotemporal point-process models, with applications to modelling of human reading behaviour and conflict early warning for UN peacekeeping.</p>
+        </li>
+      </ul>
+
+      <p class="hero-tagline">My PhD is partly funded by the UN-ETH Partnership, a research initiative between the UN and ETH that sponsors <a href="https://css.ethz.ch/en/research/phd-projects/re.html" target="_blank" rel="noopener">graduate programs embedded within the United Nations</a>. Thanks to this, I get to spend research periods at the UN, working on practical machine learning problems that address the broader global challenges of the organization.</p>
+
+      <a href="#publications" class="btn btn-pill btn-black">TO PUBLICATIONS</a>
+    </div>
+
+    <div class="hero-media">
+      <div class="photo-frame">
+        <div class="hero-blob">
+          <img src="assets/francesco.jpeg" alt="Francesco Ignazio Re" />
+        </div>
+
+        <svg class="edge-doodle" viewBox="0 0 100 125" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="edge-doodle-line" pathLength="1000"
+                d="M90.2,17.6 C90.5,17.9 91.5,19.1 92.1,19.8 C92.8,20.6 93.4,21.4 93.9,22.2 C94.5,23.0 95.1,23.9 95.6,24.7 C96.2,25.5 96.7,26.4 97.2,27.3 C97.7,28.1 98.2,29.0 98.7,29.9 C99.1,30.8 99.6,31.7 100.0,32.6 C100.4,33.5 100.8,34.5 101.2,35.4 C101.5,36.4 101.9,37.3 102.2,38.3 C102.5,39.2 102.8,40.2 103.1,41.2 C103.4,42.1 103.7,43.1 103.9,44.1 C104.1,45.1 104.3,46.1 104.5,47.1 C104.7,48.1 104.9,49.1 105.0,50.1 C105.1,51.1 105.2,52.2 105.3,53.2 C105.4,54.2 105.5,54.4 105.5,56.2 C105.5,58.1 105.7,61.7 105.6,64.4 C105.4,67.1 105.1,69.9 104.6,72.5 C104.1,75.2 103.4,77.8 102.6,80.3 C101.8,82.9 100.8,85.3 99.9,87.8 C98.9,90.2 97.9,92.6 96.9,94.9 C95.9,97.3 94.9,99.6 93.7,101.8 C92.6,104.0 91.4,106.3 90.1,108.3 C88.7,110.3 87.2,112.3 85.6,114.0 C84.0,115.8 82.2,117.4 80.3,118.8 C78.5,120.2 76.5,121.4 74.6,122.6 C72.6,123.7 70.7,124.7 68.7,125.6 C66.7,126.6 64.7,127.5 62.7,128.3 C60.7,129.0 58.6,129.8 56.5,130.2 C54.4,130.7 51.7,130.9 50.0,131.0 C48.3,131.1 47.5,131.0 46.3,130.9 C45.1,130.8 43.8,130.6 42.6,130.5 C41.4,130.3 40.1,130.0 38.9,129.8 C37.7,129.5 35.9,129.0 35.3,128.8"/>
+          <g class="edge-tab">
+            <path class="edge-tab-shape" d="M48,130.9 L49.3,135.8 Q49.6,136.8 50.6,136.8 L53.4,136.8 Q54.4,136.8 54.7,135.8 L56,130.8"/>
+          </g>
+        </svg>
+
+        <button class="fav-tab" id="favTab" type="button" aria-expanded="false" aria-controls="favPanel"></button>
+
+        <div class="fav-panel" id="favPanel">
+          <div class="fav-label fl-cities">
+            <p class="fav-title">Favourite cities</p>
+            <p>New York</p>
+            <p>Naples</p>
+            <p>New Delhi</p>
+          </div>
+          <div class="fav-label fl-sports">
+            <p class="fav-title">Favourite sports</p>
+            <p>Snowboarding</p>
+            <p>Swimming</p>
+          </div>
+          <div class="fav-label fl-books">
+            <p class="fav-title">Favourite books</p>
+            <p><em>One Hundred Years of Solitude</em>, Gabriel García Márquez</p>
+            <p><em>Il barone rampante</em>, Italo Calvino</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Publications -->
+  <section class="pubs" id="publications">
+    <h2 class="pubs-heading">Publications</h2>
+
+    <ul class="pubs-list">
+      <li class="has-thought">
+        <svg class="pub-q" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M6.5,9.5 C5.8,4.5 9.5,2 13,2.4 C17,2.8 19.2,6 18.2,9.6 C17.2,12.8 13.2,13.4 12.6,17.2 L12.5,20.4"/><circle cx="12.6" cy="26.2" r="1.7"/></svg>
+        <div class="pub-thought" aria-live="polite">
+          <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+            <path class="pt-line" pathLength="1" d="M2,97 C18,88 38,106 63,99"/>
+            <path class="pt-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+            <defs>
+              <path id="ptArc1" d="M118,29 Q206,-14 304,23"/>
+              <mask id="ptAskMask1" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+              </mask>
+            </defs>
+            <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
+            <text class="pt-ask" mask="url(#ptAskMask1)"><textPath href="#ptArc1" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
+          </svg>
+          <p class="pub-thought-text">How can next-token probabilities, a free by-product of sampling, improve on statistical precision?</p>
+          <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
+          <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
+            <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
+            <path class="pt-link" style="--d:0.4s" pathLength="1" d="M238,360 C252,390 292,400 300,426"/>
+            <path class="pt-link" style="--d:0.8s" pathLength="1" d="M186,570 C176,598 166,620 164,644"/>
+          </svg>
+          <div class="pub-step ps-1" style="--d:0.0s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc1" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask1" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask1)"><textPath href="#psArc1" startOffset="50%" text-anchor="middle">The goal</textPath></text>
+            </svg>
+            <p class="ps-text"><span>We want to estimate \(\mathbb{E}_{Y \sim p}\big[f(Y)\big]\), where \(Y\) is sampled from a language model \(p\) and \(f\) is any function over strings.</span></p>
+          </div>
+          <div class="pub-step ps-2" style="--d:0.4s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc2" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask2" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask2)"><textPath href="#psArc2" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
+            </svg>
+            <p class="ps-text"><span>We repurpose <em>potentials</em> from reinforcement learning to rewrite \(f\) additively over tokens and take its next-token expected values. We call this <em>potential estimation</em>.</span></p>
+          </div>
+          <div class="pub-step ps-3" style="--d:0.8s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc3" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask3" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask3)"><textPath href="#psArc3" startOffset="50%" text-anchor="middle">The results</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Large gains across several applications: watermarking, rare-event analysis and loss estimation.</span></p>
+          </div>
+        </div>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2610.11399" target="_blank" rel="noopener">Estimating Great Expectations under Autoregressive Language Models with Potentials</a></p>
+        <p class="pub-meta"><strong>F. I. Re</strong>, S. Ghosh, T. Vieira, R. Cotterell — arXiv, 2026</p>
+      </li>
+      <li class="has-thought">
+        <svg class="pub-q" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M6.5,9.5 C5.8,4.5 9.5,2 13,2.4 C17,2.8 19.2,6 18.2,9.6 C17.2,12.8 13.2,13.4 12.6,17.2 L12.5,20.4"/><circle cx="12.6" cy="26.2" r="1.7"/></svg>
+        <div class="pub-thought" aria-live="polite">
+          <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+            <path class="pt-line" pathLength="1" d="M2,97 C18,88 38,106 63,99"/>
+            <path class="pt-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+            <defs>
+              <path id="ptArc3" d="M118,29 Q206,-14 304,23"/>
+              <mask id="ptAskMask3" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+              </mask>
+            </defs>
+            <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
+            <text class="pt-ask" mask="url(#ptAskMask3)"><textPath href="#ptArc3" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
+          </svg>
+          <p class="pub-thought-text">Should unigram and contextual surprisal come from the same language model?</p>
+          <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
+          <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
+            <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
+            <path class="pt-link" style="--d:0.4s" pathLength="1" d="M238,360 C252,390 292,400 300,426"/>
+            <path class="pt-link" style="--d:0.8s" pathLength="1" d="M186,570 C176,598 166,620 164,644"/>
+          </svg>
+          <div class="pub-step ps-1" style="--d:0.0s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc7" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask7" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask7)"><textPath href="#psArc7" startOffset="50%" text-anchor="middle">The goal</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Re-estimate unigram surprisal from mGPT itself and test how it explains gaze durations in 11 languages (MECO).</span></p>
+          </div>
+          <div class="pub-step ps-2" style="--d:0.4s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc8" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask8" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask8)"><textPath href="#psArc8" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
+            </svg>
+            <p class="ps-text"><span>We sample strings from the model and marginalize over the next token: a Monte Carlo estimator with 10–13× lower variance.</span></p>
+          </div>
+          <div class="pub-step ps-3" style="--d:0.8s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc9" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask9" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask9)"><textPath href="#psArc9" startOffset="50%" text-anchor="middle">The results</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Model-consistent estimates fit gaze durations significantly better than corpus counts, and frequency still beats context.</span></p>
+          </div>
+        </div>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2610.18414" target="_blank" rel="noopener">Revisiting the Estimation of Unigram Surprisal in Computational Psycholinguistics</a></p>
+        <p class="pub-meta">Z. Hopton, <strong>F. I. Re</strong>, S. Kiegeland, A. Opedal, E. Chodroff, R. Cotterell — EMNLP, 2026</p>
+      </li>
+      <li class="has-thought">
+        <svg class="pub-q" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M6.5,9.5 C5.8,4.5 9.5,2 13,2.4 C17,2.8 19.2,6 18.2,9.6 C17.2,12.8 13.2,13.4 12.6,17.2 L12.5,20.4"/><circle cx="12.6" cy="26.2" r="1.7"/></svg>
+        <div class="pub-thought" aria-live="polite">
+          <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+            <path class="pt-line" pathLength="1" d="M2,97 C18,88 38,106 63,99"/>
+            <path class="pt-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+            <defs>
+              <path id="ptArc2" d="M118,29 Q206,-14 304,23"/>
+              <mask id="ptAskMask2" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+              </mask>
+            </defs>
+            <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
+            <text class="pt-ask" mask="url(#ptAskMask2)"><textPath href="#ptArc2" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
+          </svg>
+          <p class="pub-thought-text">Can we measure how predictable spoken words are directly from speech?</p>
+          <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
+          <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
+            <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
+            <path class="pt-link" style="--d:0.4s" pathLength="1" d="M238,360 C252,390 292,400 300,426"/>
+            <path class="pt-link" style="--d:0.8s" pathLength="1" d="M186,570 C176,598 166,620 164,644"/>
+          </svg>
+          <div class="pub-step ps-1" style="--d:0.0s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc4" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask4" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask4)"><textPath href="#psArc4" startOffset="50%" text-anchor="middle">The goal</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Understand whether the predictability of spoken words helps explain listening effort.</span></p>
+          </div>
+          <div class="pub-step ps-2" style="--d:0.4s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc5" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask5" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask5)"><textPath href="#psArc5" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Use language models to estimate word predictability by considering different ways of saying the same word.</span></p>
+          </div>
+          <div class="pub-step ps-3" style="--d:0.8s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc6" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask6" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask6)"><textPath href="#psArc6" startOffset="50%" text-anchor="middle">The results</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Our estimates better predict changes in pupil size, a measure of listening effort.</span></p>
+          </div>
+        </div>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2610.18439" target="_blank" rel="noopener">Estimating Surprisal from the Speech Signal</a></p>
+        <p class="pub-meta">Z. Hopton, S. Kiegeland, <strong>F. I. Re</strong>, P. Haller, M. B. Winn, R. Cotterell, E. Chodroff — EMNLP, 2026</p>
+      </li>
+      <li class="has-thought">
+        <svg class="pub-q" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M6.5,9.5 C5.8,4.5 9.5,2 13,2.4 C17,2.8 19.2,6 18.2,9.6 C17.2,12.8 13.2,13.4 12.6,17.2 L12.5,20.4"/><circle cx="12.6" cy="26.2" r="1.7"/></svg>
+        <div class="pub-thought" aria-live="polite">
+          <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+            <path class="pt-line" pathLength="1" d="M2,97 C18,88 38,106 63,99"/>
+            <path class="pt-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+            <defs>
+              <path id="ptArc4" d="M118,29 Q206,-14 304,23"/>
+              <mask id="ptAskMask4" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+              </mask>
+            </defs>
+            <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
+            <text class="pt-ask" mask="url(#ptAskMask4)"><textPath href="#ptArc4" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
+          </svg>
+          <p class="pub-thought-text">Can A* search teach small language models to write correct, non-redundant proofs?</p>
+          <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
+          <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
+            <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
+            <path class="pt-link" style="--d:0.4s" pathLength="1" d="M238,360 C252,390 292,400 300,426"/>
+            <path class="pt-link" style="--d:0.8s" pathLength="1" d="M186,570 C176,598 166,620 164,644"/>
+          </svg>
+          <div class="pub-step ps-1" style="--d:0.0s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc10" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask10" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask10)"><textPath href="#psArc10" startOffset="50%" text-anchor="middle">The goal</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Generate full natural-language proofs on ProofWriter and DeepRD, where every step must be valid and efficiency counts.</span></p>
+          </div>
+          <div class="pub-step ps-2" style="--d:0.4s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc11" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask11" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask11)"><textPath href="#psArc11" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
+            </svg>
+            <p class="ps-text"><span>We turn A* search traces into proof steps for fine-tuning, then run reinforcement learning (GRPO) with A*-informed rewards.</span></p>
+          </div>
+          <div class="pub-step ps-3" style="--d:0.8s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc12" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask12" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask12)"><textPath href="#psArc12" startOffset="50%" text-anchor="middle">The results</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Llama-3.2-3B goes from ~0% to 93.5% accuracy on ProofWriter, beating DeepSeek-V3.2 (79.6%) with in-context learning.</span></p>
+          </div>
+        </div>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2605.24597" target="_blank" rel="noopener">Learning to Reason Efficiently with A* Post-Training</a></p>
+        <p class="pub-meta">A. Opedal, <strong>F. I. Re</strong>, A. Saparov, M. Sachan, B. Schölkopf, R. Cotterell — arXiv, 2026</p>
+      </li>
+      <li class="has-thought">
+        <svg class="pub-q" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M6.5,9.5 C5.8,4.5 9.5,2 13,2.4 C17,2.8 19.2,6 18.2,9.6 C17.2,12.8 13.2,13.4 12.6,17.2 L12.5,20.4"/><circle cx="12.6" cy="26.2" r="1.7"/></svg>
+        <div class="pub-thought" aria-live="polite">
+          <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+            <path class="pt-line" pathLength="1" d="M2,97 C18,88 38,106 63,99"/>
+            <path class="pt-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+            <defs>
+              <path id="ptArc5" d="M118,29 Q206,-14 304,23"/>
+              <mask id="ptAskMask5" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+              </mask>
+            </defs>
+            <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
+            <text class="pt-ask" mask="url(#ptAskMask5)"><textPath href="#ptArc5" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
+          </svg>
+          <p class="pub-thought-text">Do language model hidden states predict reading times better than surprisal?</p>
+          <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
+          <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
+            <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
+            <path class="pt-link" style="--d:0.4s" pathLength="1" d="M238,360 C252,390 292,400 300,426"/>
+            <path class="pt-link" style="--d:0.8s" pathLength="1" d="M186,570 C176,598 166,620 164,644"/>
+          </svg>
+          <div class="pub-step ps-1" style="--d:0.0s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc13" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask13" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask13)"><textPath href="#psArc13" startOffset="50%" text-anchor="middle">The goal</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Compare every layer of mGPT against surprisal, information value and logit-lens surprisal, on eye-tracking data in five languages.</span></p>
+          </div>
+          <div class="pub-step ps-2" style="--d:0.4s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc14" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask14" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask14)"><textPath href="#psArc14" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
+            </svg>
+            <p class="ps-text"><span>We fit regularized linear probes from each layer’s word representations to reading times (Provo and MECO).</span></p>
+          </div>
+          <div class="pub-step ps-3" style="--d:0.8s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc15" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask15" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask15)"><textPath href="#psArc15" startOffset="50%" text-anchor="middle">The results</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Early layers beat surprisal on first fixation and gaze duration, but surprisal still wins on total reading time.</span></p>
+          </div>
+        </div>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2604.18712" target="_blank" rel="noopener">Probing for Reading Times</a></p>
+        <p class="pub-meta">E. Tsipidi, S. Kiegeland, <strong>F. I. Re</strong>, T. Xu, M. Giulianelli, K. Stanczak, R. Cotterell — ACL, 2026</p>
+      </li>
+      <li class="has-thought">
+        <svg class="pub-q" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M6.5,9.5 C5.8,4.5 9.5,2 13,2.4 C17,2.8 19.2,6 18.2,9.6 C17.2,12.8 13.2,13.4 12.6,17.2 L12.5,20.4"/><circle cx="12.6" cy="26.2" r="1.7"/></svg>
+        <div class="pub-thought" aria-live="polite">
+          <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+            <path class="pt-line" pathLength="1" d="M2,97 C18,88 38,106 63,99"/>
+            <path class="pt-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+            <defs>
+              <path id="ptArc6" d="M118,29 Q206,-14 304,23"/>
+              <mask id="ptAskMask6" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+              </mask>
+            </defs>
+            <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
+            <text class="pt-ask" mask="url(#ptAskMask6)"><textPath href="#ptArc6" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
+          </svg>
+          <p class="pub-thought-text">What do raw fixations reveal that aggregated eye-tracking measures throw away?</p>
+          <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
+          <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
+            <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
+            <path class="pt-link" style="--d:0.4s" pathLength="1" d="M238,360 C252,390 292,400 300,426"/>
+            <path class="pt-link" style="--d:0.8s" pathLength="1" d="M186,570 C176,598 166,620 164,644"/>
+          </svg>
+          <div class="pub-step ps-1" style="--d:0.0s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc16" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask16" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask16)"><textPath href="#psArc16" startOffset="50%" text-anchor="middle">The goal</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Jointly model when fixations happen, where they land on the screen and how long they last, using raw English MECO scanpaths.</span></p>
+          </div>
+          <div class="pub-step ps-2" style="--d:0.4s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc17" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask17" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask17)"><textPath href="#psArc17" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
+            </svg>
+            <p class="ps-text"><span>We pair a spatio-temporal Hawkes process for saccades with log-normal fixation durations and gamma-kernel spillover.</span></p>
+          </div>
+          <div class="pub-step ps-3" style="--d:0.8s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc18" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask18" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask18)"><textPath href="#psArc18" startOffset="50%" text-anchor="middle">The results</textPath></text>
+            </svg>
+            <p class="ps-text"><span>+2.44 nats per fixation over a Poisson baseline; surprisal adds under 2%, with effects 10× smaller than on aggregated data.</span></p>
+          </div>
+        </div>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2506.19999" target="_blank" rel="noopener">A Spatio-Temporal Point Process for Fine-Grained Modeling of Reading Behavior</a></p>
+        <p class="pub-meta"><strong>F. I. Re</strong>, A. Opedal, G. Manaiev, M. Giulianelli, R. Cotterell — ACL, 2025</p>
+      </li>
+      <li class="has-thought">
+        <svg class="pub-q" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M6.5,9.5 C5.8,4.5 9.5,2 13,2.4 C17,2.8 19.2,6 18.2,9.6 C17.2,12.8 13.2,13.4 12.6,17.2 L12.5,20.4"/><circle cx="12.6" cy="26.2" r="1.7"/></svg>
+        <div class="pub-thought" aria-live="polite">
+          <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+            <path class="pt-line" pathLength="1" d="M2,97 C18,88 38,106 63,99"/>
+            <path class="pt-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+            <defs>
+              <path id="ptArc7" d="M118,29 Q206,-14 304,23"/>
+              <mask id="ptAskMask7" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+              </mask>
+            </defs>
+            <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
+            <text class="pt-ask" mask="url(#ptAskMask7)"><textPath href="#ptArc7" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
+          </svg>
+          <p class="pub-thought-text">What has 75 years of UN peacekeeping achieved, and what comes next?</p>
+          <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
+          <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
+            <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
+            <path class="pt-link" style="--d:0.4s" pathLength="1" d="M238,360 C252,390 292,400 300,426"/>
+            <path class="pt-link" style="--d:0.8s" pathLength="1" d="M186,570 C176,598 166,620 164,644"/>
+          </svg>
+          <div class="pub-step ps-1" style="--d:0.0s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc19" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask19" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask19)"><textPath href="#psArc19" startOffset="50%" text-anchor="middle">The goal</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Bring scholars and UN officials together to assess the record and future of peacekeeping.</span></p>
+          </div>
+          <div class="pub-step ps-2" style="--d:0.4s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc20" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask20" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask20)"><textPath href="#psArc20" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
+            </svg>
+            <p class="ps-text"><span>In the early-warning section, we discuss a UN–ETH pilot pairing the UN’s SAGE conflict-event data with machine learning, plus satellite imagery.</span></p>
+          </div>
+          <div class="pub-step ps-3" style="--d:0.8s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc21" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask21" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask21)"><textPath href="#psArc21" startOffset="50%" text-anchor="middle">The results</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Data-driven early warning should complement, not replace, human intelligence gathered from local communities.</span></p>
+          </div>
+        </div>
+        <p class="pub-title"><a href="https://doi.org/10.1080/13533312.2023.2263178" target="_blank" rel="noopener">UN Peacekeeping at 75: Achievements, Challenges, and Prospects</a></p>
+        <p class="pub-meta">A. Duursma, C. Bara, N. Wilén, S. Hellmüller, J. Karlsrud, K. Oksamytna, et al. — International Peacekeeping, 2023</p>
+      </li>
+      <li class="has-thought">
+        <svg class="pub-q" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M6.5,9.5 C5.8,4.5 9.5,2 13,2.4 C17,2.8 19.2,6 18.2,9.6 C17.2,12.8 13.2,13.4 12.6,17.2 L12.5,20.4"/><circle cx="12.6" cy="26.2" r="1.7"/></svg>
+        <div class="pub-thought" aria-live="polite">
+          <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+            <path class="pt-line" pathLength="1" d="M2,97 C18,88 38,106 63,99"/>
+            <path class="pt-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+            <defs>
+              <path id="ptArc8" d="M118,29 Q206,-14 304,23"/>
+              <mask id="ptAskMask8" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+              </mask>
+            </defs>
+            <path class="pt-plus" pathLength="1" d="M262,141 L262.6,157 M254.2,149.4 L270.4,148.6"/>
+            <text class="pt-ask" mask="url(#ptAskMask8)"><textPath href="#ptArc8" startOffset="50%" text-anchor="middle">We ask:</textPath></text>
+          </svg>
+          <p class="pub-thought-text">Can one multilingual model spot conflict news, even in Hindi with no Hindi training data?</p>
+          <button class="pt-plus-hit" type="button" aria-label="Show more" aria-expanded="false"></button>
+          <svg class="pt-links" viewBox="0 0 375 800" fill="none" aria-hidden="true">
+            <path class="pt-link" style="--d:0s" pathLength="1" d="M322,149 C338,170 350,190 352,214"/>
+            <path class="pt-link" style="--d:0.4s" pathLength="1" d="M238,360 C252,390 292,400 300,426"/>
+            <path class="pt-link" style="--d:0.8s" pathLength="1" d="M186,570 C176,598 166,620 164,644"/>
+          </svg>
+          <div class="pub-step ps-1" style="--d:0.0s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc22" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask22" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask22)"><textPath href="#psArc22" startOffset="50%" text-anchor="middle">The goal</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Classify English, Spanish, Portuguese and Hindi news articles and sentences as conflict-related or not (CASE 2021).</span></p>
+          </div>
+          <div class="pub-step ps-2" style="--d:0.4s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc23" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask23" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask23)"><textPath href="#psArc23" startOffset="50%" text-anchor="middle">Our idea</textPath></text>
+            </svg>
+            <p class="ps-text"><span>We fine-tune XLM-RoBERTa on extra conflict data (EMM, ACLED, scraped news), machine-translated into all four languages.</span></p>
+          </div>
+          <div class="pub-step ps-3" style="--d:0.8s">
+            <svg class="pub-thought-art" viewBox="0 0 375 190" fill="none" aria-hidden="true">
+              <path class="ps-cloud" pathLength="1" d="M350.2,110.5 Q361.0,136.1 318.4,146.6 Q307.2,173.6 258.9,169.0 Q225.2,187.9 187.6,171.4 Q140.3,179.8 123.6,153.5 Q75.1,147.4 84.2,119.8 Q54.4,100.6 79.8,79.5 Q71.5,54.6 111.6,43.4 Q120.8,14.7 171.1,21.0 Q204.9,2.9 242.4,18.6 Q287.6,12.5 306.4,36.5 Q358.7,41.1 345.8,70.2 Q380.6,89.2 350.2,110.5"/>
+              <defs>
+                <path id="psArc24" d="M118,29 Q206,-14 304,23"/>
+                <mask id="psMask24" maskUnits="userSpaceOnUse" x="0" y="-40" width="375" height="230">
+                  <path class="pt-askmask" pathLength="1" d="M118,29 Q206,-14 304,23"/>
+                </mask>
+              </defs>
+              <text class="pt-ask" mask="url(#psMask24)"><textPath href="#psArc24" startOffset="50%" text-anchor="middle">The results</textPath></text>
+            </svg>
+            <p class="ps-text"><span>Macro F1 of 0.73–0.87, and the top score of all teams on Hindi articles (0.79) without any Hindi training data.</span></p>
+          </div>
+        </div>
+        <p class="pub-title"><a href="https://aclanthology.org/2021.case-1.22/" target="_blank" rel="noopener">Document and Sentence Classification for Protest Event Detection</a></p>
+        <p class="pub-meta"><strong>F. I. Re</strong>, D. Vegh, D. Atzenhofer, N. W. Stöhr — Proc. ACL 2021, CASE Workshop</p>
+      </li>
+    </ul>
+  </section>
+  </div>
+
+  <script>
+    window.addEventListener("load", () => window.renderMathInElement?.(document.body, { delimiters: [{ left: "\\(", right: "\\)", display: false }] }));
+  </script>
+  <script src="script.js?v=38"></script>
+</body>
+</html>

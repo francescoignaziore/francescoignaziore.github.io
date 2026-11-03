@@ -1,0 +1,514 @@
+:root {
+  --black: #111111;
+  --red: #e8392b;
+  --cream: #fdfdfb;
+  --gray: #6b6b6b;
+  --gray-light: #9a9a9a;
+  --max-width: 1440px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--black);
+  background: var(--cream);
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+button { font: inherit; border: none; background: none; cursor: pointer; }
+
+/* Pills */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.btn-red { background: var(--red); color: #fff; }
+.btn-black { background: var(--black); color: #fff; }
+
+/* Page wrap (shared rule that spans hero + publications) */
+.page-wrap {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 40px 160px;
+}
+
+.hero-copy { padding-left: 40px; }
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.hero-badge .star { color: var(--gray-light); font-size: 16px; }
+.hero-badge span:last-child {
+  color: var(--red);
+  font-size: 17px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hero-headline {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
+}
+
+.hero-tagline {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333333;
+  max-width: 44ch;
+  margin: 0 0 28px;
+}
+.hero-tagline a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gray-light);
+  text-underline-offset: 3px;
+}
+.hero-tagline a:hover {
+  text-decoration-color: var(--red);
+}
+
+.research-intro {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333333;
+  max-width: 44ch;
+  margin: 0 0 16px;
+}
+
+.research-list {
+  max-width: 44ch;
+  margin: 0 0 28px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.research-list li {
+  list-style: none;
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333333;
+}
+.research-list li::before {
+  content: "–";
+  position: absolute;
+  left: -18px;
+  color: var(--gray-light);
+}
+.research-list strong {
+  font-weight: 600;
+  color: var(--black);
+}
+.research-list p {
+  margin: 4px 0 0;
+}
+
+/* Hand-drawn edge doodle: traces the photo's right/bottom edge (static),
+   has a tab (linguetta) hanging out of it that is the click target */
+.edge-doodle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 6;
+}
+.edge-doodle-line {
+  stroke: var(--red);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The linguetta: slides out of the line once it's drawn, then tugs now and then */
+.edge-tab {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: tab-out 0.5s 0.6s cubic-bezier(.2,1.4,.4,1) forwards,
+             tab-tug 3.2s 1.8s ease-in-out infinite;
+}
+.edge-tab-shape {
+  fill: var(--red);
+  stroke: var(--red);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@keyframes tab-out {
+  to { transform: scaleY(1); }
+}
+@keyframes tab-tug {
+  0%, 70%, 100% { transform: scaleY(1); }
+  78% { transform: scaleY(1.35); }
+  86% { transform: scaleY(0.95); }
+  92% { transform: scaleY(1.12); }
+}
+.photo-frame:has(.fav-tab:hover) .edge-tab {
+  animation: none;
+  transform: scaleY(1.4);
+  transition: transform 0.2s ease;
+}
+
+/* Invisible hit area over the curl — the actual click target */
+.fav-tab {
+  position: absolute;
+  top: 107.2%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  width: 28px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.fav-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  visibility: hidden;
+}
+.fav-panel.is-open { visibility: visible; }
+
+.fav-label {
+  position: absolute;
+  width: 210px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #333333;
+}
+.fav-label p { margin: 0; width: fit-content; }
+.fav-label .fav-title {
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+
+/* Where things come to rest on the "floor" under the photo */
+.fl-books  { top: 114%; left: -26%; }
+.fl-sports { top: 116%; left: 27%; }
+.fl-cities { top: 113%; left: 78%; }
+
+/* Hero media */
+.hero-media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.photo-frame {
+  position: relative;
+  width: 85%;
+  max-width: 440px;
+  transform: translate(-90px, -30px);
+}
+.hero-blob {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+  overflow: hidden;
+  background: #f1f1ef;
+}
+.hero-blob img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.10);
+}
+
+/* Publications */
+.pubs {
+  padding: 60px 40px 100px 80px;
+  border-top: 1px solid #e5e3de;
+}
+.pubs-heading {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-light);
+  margin: 0 0 32px;
+}
+.pubs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 70ch;
+}
+.pubs-list li {
+  position: relative;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #ededeb;
+}
+.pubs-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+/* Hand-drawn question mark doodle at the right end of each paper's row */
+.pubs-list li:last-child .pub-q { top: calc(50% - 12px); }
+.pub-q {
+  position: absolute;
+  right: -48px;
+  top: calc((100% - 24px) / 2 - 12px); /* centred on the row, ignoring its bottom padding */
+  width: 18px;
+  height: 24px;
+  overflow: visible;
+}
+.pub-q path {
+  stroke: var(--red);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pub-q circle { fill: var(--red); }
+.pubs-list li:nth-child(odd) .pub-q { transform: rotate(-9deg); }
+.pubs-list li:nth-child(even) .pub-q { transform: rotate(7deg); }
+.pubs-list li:nth-child(3n) .pub-q { transform: rotate(-3deg) scale(0.95); }
+
+/* Click the "?" -> a line draws out of it and ends in a thought cloud */
+.has-thought .pub-q { cursor: pointer; }
+.pub-q:focus, .pt-plus-hit:focus { outline: none; }
+.pub-q:focus-visible, .pt-plus-hit:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+.pub-thought {
+  position: absolute;
+  left: calc(100% + 70px);
+  top: calc((100% - 24px) / 2 - 95px);
+  width: 375px;
+  height: 190px;
+  z-index: 5;
+  pointer-events: none;
+}
+.pub-thought-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pub-thought-art path {
+  stroke: var(--red);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0s;
+}
+.pub-thought-text {
+  position: absolute;
+  left: 100px;
+  top: 30px;
+  width: 232px;
+  height: 130px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #333333;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0s, transform 0s;
+}
+/* "We ask:" is written along the curve of the cloud's top (SVG textPath) and is
+   revealed along that curve, through a mask, as the cloud outline draws itself */
+.pt-ask {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  fill: var(--red);
+  letter-spacing: 0.02em;
+}
+.pub-thought-art .pt-askmask {
+  stroke: #fff;
+  stroke-width: 40;
+  stroke-linecap: butt;
+  fill: none;
+}
+.pub-thought.is-open > .pub-thought-art .pt-askmask {
+  stroke-dashoffset: 0;
+  transition: none;
+}
+
+/* Hand-drawn "+" inside the cloud, sketched in after the text */
+.pub-thought-art .pt-plus { stroke-width: 2; }
+.pub-thought.is-open .pt-plus {
+  stroke-dashoffset: 0;
+  transition: none;
+}
+
+/* Clicking the "+" chains three more clouds below, one per step */
+.pt-plus-hit {
+  position: absolute;
+  left: 247px;
+  top: 134px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  z-index: 2;
+}
+.pub-thought-art .pt-plus {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pub-thought.is-expanded .pt-plus {
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.pt-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 800px;
+  overflow: visible;
+  pointer-events: none;
+}
+.pt-link {
+  stroke: var(--red);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.pub-step {
+  position: absolute;
+  width: 375px;
+  height: 190px;
+  pointer-events: none;
+}
+.ps-1 { top: 185px; left: 50px; }
+.ps-2 { top: 395px; left: 0; }
+.ps-3 { top: 605px; left: 50px; }
+.ps-text {
+  position: absolute;
+  left: 100px;
+  top: 30px;
+  width: 236px;
+  height: 130px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #333333;
+  opacity: 0;
+}
+.ps-text em { font-style: italic; color: var(--black); }
+.ps-text .katex { font-size: 1.08em; }
+.pub-thought.is-expanded .pt-link {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.15s var(--d) ease-out;
+}
+.pub-thought.is-expanded .ps-cloud {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s calc(var(--d) + 0.1s) cubic-bezier(.4,.1,.3,1);
+}
+.pub-thought.is-expanded .pub-step .pt-askmask {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.25s calc(var(--d) + 0.25s) linear;
+}
+.pub-thought.is-expanded .ps-text {
+  opacity: 1;
+  transition: opacity 0.25s calc(var(--d) + 0.35s) ease;
+}
+
+.pub-thought.is-open { pointer-events: auto; }
+.pub-thought.is-open .pt-line {
+  stroke-dashoffset: 0;
+  transition: none;
+}
+.pub-thought.is-open .pt-cloud {
+  stroke-dashoffset: 0;
+  transition: none;
+}
+.pub-thought.is-open .pub-thought-text {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.pub-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--black);
+  margin: 0 0 6px;
+}
+.pub-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gray-light);
+  text-underline-offset: 3px;
+}
+.pub-title a:hover {
+  text-decoration-color: var(--red);
+}
+.pub-meta {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--gray);
+  margin: 0;
+}
+.pub-meta strong {
+  color: var(--black);
+  font-weight: 600;
+}
+
+/* Responsive */
+/* Paper clouds hang in the right margin; hide them where there is no margin */
+@media (max-width: 1250px) {
+  .pub-q, .pub-thought { display: none; }
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 32px 0 60px; }
+  .photo-frame { transform: none; width: 70%; }
+  /* The spilled favourites need room on both sides of the photo */
+  .edge-tab, .fav-tab, .fav-panel { display: none; }
+  .hero-copy { padding: 0 24px; }
+  .pubs { padding-left: 24px; padding-right: 24px; }
+}
