@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage Sounds — Theatre Sound Board</title>
+<meta name="description" content="A theatre sound board: thunder, applause, suspense, drum rolls and more. Every sound is synthesized live in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='25' font-size='24' text-anchor='middle'%3E🎭%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #12070a; --curtain: #5c0f1a; --curtain2: #3a0910; --gold: #e8c26a; --ink: #f6ecdf; --muted: #c9b8a6;
+    --pad: #24131a; --pad-hi: #34202a; --on: #ffcf5a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body {
+    background:
+      repeating-linear-gradient(90deg, var(--curtain) 0 22px, var(--curtain2) 22px 44px) top / 100% 120px no-repeat,
+      radial-gradient(ellipse at 50% 0%, #3a1a10 0%, var(--bg) 60%);
+  }
+  header { padding: 140px 20px 10px; text-align: center; }
+  h1 { margin: 0; font: 800 44px/1.1 Georgia, "Times New Roman", serif; letter-spacing: 1px; color: var(--gold); text-shadow: 0 0 30px #e8c26a55; }
+  .sub { color: var(--muted); margin: 8px 0 0; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: center;
+    padding: 12px 16px; background: #12070ae6; backdrop-filter: blur(6px); border-bottom: 1px solid #e8c26a33; }
+  .bar label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .bar input[type=range] { accent-color: var(--gold); width: 160px; }
+  .stop { background: #a3172a; color: #fff; border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 700; cursor: pointer; }
+  .stop:hover { background: #c41d33; }
+  .playing { color: var(--muted); font-size: 13px; min-width: 120px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 10px 16px 60px; }
+  h2 { font: 700 20px Georgia, serif; color: var(--gold); margin: 28px 0 12px; border-bottom: 1px solid #e8c26a33; padding-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .pad { position: relative; background: var(--pad); color: var(--ink); border: 1px solid #ffffff14; border-radius: 14px; padding: 16px 10px 12px;
+    cursor: pointer; text-align: center; transition: transform .08s, background .15s, box-shadow .2s; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .pad:hover { background: var(--pad-hi); }
+  .pad:active, .pad.hit { transform: scale(.96); background: #4a2a36; }
+  .pad .e { font-size: 30px; display: block; }
+  .pad .n { display: block; margin-top: 6px; font-weight: 600; }
+  .pad .k { position: absolute; top: 6px; left: 8px; font: 600 11px ui-monospace, Menlo, monospace; color: var(--muted); border: 1px solid #ffffff22; border-radius: 5px; padding: 0 5px; }
+  .pad .l { position: absolute; top: 6px; right: 8px; font-size: 10px; letter-spacing: .5px; color: var(--gold); text-transform: uppercase; }
+  .pad.on { border-color: var(--on); box-shadow: 0 0 0 2px var(--on), 0 0 24px #ffcf5a66; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 2px var(--on), 0 0 8px #ffcf5a33; } }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 40px; }
+  footer a { color: var(--gold); }
+  #flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: #e6ecff; z-index: 10; }
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<header>
+  <h1>🎭 Stage Sounds</h1>
+  <p class="sub">A sound board for the theatre. Tap a pad or press its key. Pads marked <b>loop</b> keep playing until you tap them again.</p>
+</header>
+<div class="bar">
+  <label>Volume <input id="vol" type="range" min="0" max="1.5" step="0.01" value="0.9"></label>
+  <label><input id="flashOn" type="checkbox" checked> Lightning flash</label>
+  <button class="stop" id="stopAll" title="Esc">■ Stop all (Esc)</button>
+  <span class="playing" id="playing"></span>
+</div>
+<main id="board"></main>
+<footer>Every sound is synthesized live with the Web Audio API — no recordings. · <a href="/">francescoignaziore.github.io</a></footer>
+
+<script>
+// ================= AUDIO CORE =================
+let ac, master, shots, NB;
+const volEl = document.getElementById('vol'), flashEl = document.getElementById('flash');
+function A() {
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4;
+    master = ac.createGain(); master.gain.value = +volEl.value;
+    master.connect(comp).connect(ac.destination);
+    shots = G(master);
+    const sr = ac.sampleRate; NB = ac.createBuffer(1, sr * 8, sr);
+    const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return ac.currentTime + 0.02;
+}
+volEl.oninput = () => master && master.gain.setTargetAtTime(+volEl.value, ac.currentTime, 0.05);
+function G(dest, v = 1) { const g = ac.createGain(); g.gain.value = v; g.connect(dest); return g; }
+function F(type, freq, Q = 1) { const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = Q; return f; }
+function N(t, dur) { const s = ac.createBufferSource(); s.buffer = NB; s.start(t, Math.random() * Math.max(0, 7.9 - dur), dur); return s; }
+function O(type, freq, t, dur) { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t); o.start(t); o.stop(t + dur + 0.05); return o; }
+function envG(dest, t, a, peak, d) {
+  const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+  g.connect(dest); return g;
+}
+function sustainG(dest, t, a, peak, dur, rel = 0.15) {
+  const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.linearRampToValueAtTime(peak * 0.75, t + Math.max(a, dur - 0.02));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur + rel); g.connect(dest); return g;
+}
+function flashScreen(t, s = 0.9, color = '#e6ecff') {
+  if (!document.getElementById('flashOn').checked) return;
+  setTimeout(() => {
+    flashEl.style.transition = 'none'; flashEl.style.background = color; flashEl.style.opacity = s;
+    setTimeout(() => { flashEl.style.transition = 'opacity .7s'; flashEl.style.opacity = 0; }, 40);
+  }, Math.max(0, (t - ac.currentTime) * 1000));
+}
+// schedule repeating events for loops
+function every(L, period, fn) {
+  let next = ac.currentTime + 0.05, n = 0;
+  const tick = () => { while (next < ac.currentTime + 0.25) { fn(next, n++); next += typeof period === 'function' ? period(n) : period; } };
+  tick(); L.timers.push(setInterval(tick, 50));
+}
+function loopNoise(t, L) { const s = ac.createBufferSource(); s.buffer = NB; s.loop = true; s.start(t, Math.random() * 7); L.nodes.push(s); return s; }
+function loopOsc(type, f, t, L) { const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.start(t); L.nodes.push(o); return o; }
+
+// ================= INSTRUMENTS =================
+function thunder(t, I = 1, d = shots, crack = 1) {
+  if (crack > 0.05) {
+    N(t, 0.5).connect(F('highpass', 700)).connect(envG(d, t, 0.005, 0.9 * I * crack, 0.45));
+    flashScreen(t, 0.9 * crack);
+  } else flashScreen(t - 0.8, 0.25);
+  const dur = 3 + Math.random() * 3.5, lp = F('lowpass', crack > 0.05 ? 1000 : 500);
+  lp.frequency.exponentialRampToValueAtTime(60, t + dur);
+  const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t);
+  let tt = t;
+  for (let i = 0; i < 12; i++) { tt = Math.min(t + dur - 0.3, tt + 0.04 + Math.random() * dur / 12); g.gain.linearRampToValueAtTime((0.4 + Math.random()) * I * (1 - i / 13), tt); }
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  N(t, dur + 0.2).connect(lp).connect(g).connect(d);
+  const sub = O('sine', 45, t, dur); sub.frequency.exponentialRampToValueAtTime(28, t + dur);
+  sub.connect(envG(d, t, 0.06, 0.5 * I, dur));
+}
+function rain(t, L) {
+  loopNoise(t, L).connect(F('highpass', 1500)).connect(F('lowpass', 7000)).connect(G(L.bus, 0.22));
+  every(L, () => 0.02 + Math.random() * 0.12, tt => {
+    O('sine', 1800 + Math.random() * 2500, tt, 0.02).connect(envG(L.bus, tt, 0.001, 0.03 + Math.random() * 0.04, 0.02));
+  });
+}
+function wind(t, L) {
+  const bp = F('bandpass', 420, 1.6), g = G(L.bus, 0.35);
+  const l1 = loopOsc('sine', 0.13, t, L); l1.connect(G(bp.frequency, 260));
+  const l2 = loopOsc('sine', 0.09, t, L); l2.connect(G(g.gain, 0.25));
+  loopNoise(t, L).connect(bp).connect(g);
+}
+function clap(t, d = shots, v = 0.8) { N(t, 0.06).connect(F('bandpass', 1300, 0.9)).connect(envG(d, t, 0.001, v, 0.06)); }
+const applauseCache = {};
+function applause(t, people, dur, d = shots, roar = 0) {
+  const key = people + '_' + dur;
+  let b = applauseCache[key];
+  if (!b) {
+    const sr = ac.sampleRate, len = (sr * dur) | 0;
+    b = ac.createBuffer(2, len, sr);
+    const L = b.getChannelData(0), R = b.getChannelData(1), CL = (sr * 0.03) | 0;
+    for (let p = 0; p < people; p++) {
+      const rate = 3 + Math.random() * 2.8, start = Math.random() * 0.7, end = dur - 0.3 - Math.random() * 2;
+      const amp = 0.3 + Math.random() * 0.7, pan = Math.random(), dec = (0.0025 + Math.random() * 0.004) * sr;
+      for (let ct = start; ct < end; ct += (1 / rate) * (0.88 + Math.random() * 0.24)) {
+        const i0 = (ct * sr) | 0;
+        for (let k = 0; k < CL && i0 + k < len; k++) {
+          const v = (Math.random() * 2 - 1) * amp * Math.exp(-k / dec);
+          L[i0 + k] += v * (1 - pan); R[i0 + k] += v * pan;
+        }
+      }
+    }
+    let peak = 0; for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
+    const fi = sr * 0.5, fo = sr * 2;
+    for (let i = 0; i < len; i++) {
+      const e = Math.min(1, i / fi, (len - i) / fo) / peak * 0.9;
+      L[i] *= e; R[i] *= e;
+    }
+    applauseCache[key] = b;
+  }
+  const s = ac.createBufferSource(); s.buffer = b;
+  s.connect(F('highpass', 350)).connect(G(d, 0.9)); s.start(t);
+  if (roar) N(t, dur).connect(F('bandpass', 650, 0.6)).connect(sustainG(d, t, 1, roar, dur - 2, 2));
+  return s;
+}
+function brass(t, f, dur, d = shots, vol = 0.22, bright = 8) {
+  const lp = F('lowpass', f * 1.5, 1.5);
+  lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.exponentialRampToValueAtTime(f * bright, t + 0.06);
+  lp.frequency.exponentialRampToValueAtTime(f * 3, t + dur);
+  const g = sustainG(d, t, 0.03, vol, dur); lp.connect(g);
+  const os = [O('sawtooth', f, t, dur + 0.2), O('sawtooth', f * 1.004, t, dur + 0.2)];
+  os.forEach(o => o.connect(lp)); return os;
+}
+function timpani(t, f, d = shots, v = 0.9) {
+  const o = O('sine', f * 1.15, t, 2); o.frequency.exponentialRampToValueAtTime(f, t + 0.1);
+  o.connect(envG(d, t, 0.005, v, 1.8));
+  N(t, 0.15).connect(F('lowpass', 300)).connect(envG(d, t, 0.002, v * 0.5, 0.15));
+}
+function cymbal(t, d = shots, v = 0.5, dur = 3) {
+  N(t, dur).connect(F('highpass', 4500)).connect(envG(d, t, 0.003, v, dur));
+  N(t, dur).connect(F('bandpass', 8000, 2)).connect(envG(d, t, 0.003, v * 0.5, dur * 0.6));
+}
+function snare(t, d = shots, v = 0.5) {
+  N(t, 0.15).connect(F('bandpass', 2200, 0.6)).connect(envG(d, t, 0.001, v, 0.12));
+  O('triangle', 190, t, 0.1).connect(envG(d, t, 0.001, v * 0.5, 0.08));
+}
+function tom(t, f, d = shots, v = 0.6) {
+  const o = O('sine', f, t, 0.35); o.frequency.exponentialRampToValueAtTime(f * 0.6, t + 0.3);
+  o.connect(envG(d, t, 0.003, v, 0.3));
+}
+function thump(t, v, d = shots) {
+  const o = O('sine', 70, t, 0.25); o.frequency.exponentialRampToValueAtTime(35, t + 0.15);
+  o.connect(envG(d, t, 0.005, v, 0.2));
+}
+
+// ================= SOUND LIST =================
+const SOUNDS = [
+  { cat: 'Storm', e: '⚡', n: 'Thunder Crack', play: t => thunder(t, 1.2) },
+  { cat: 'Storm', e: '🌩️', n: 'Rolling Thunder', play: t => thunder(t + 0.8, 0.75, shots, 0) },
+  { cat: 'Storm', e: '⛈️', n: 'Thunderstorm', loop: (t, L) => { rain(t, L); wind(t, L); every(L, () => 6 + Math.random() * 9, tt => thunder(tt + 1, 0.5 + Math.random() * 0.7, L.bus, Math.random() < 0.5 ? 1 : 0)); } },
+  { cat: 'Storm', e: '🌧️', n: 'Rain', loop: rain },
+  { cat: 'Storm', e: '🌬️', n: 'Wind', loop: wind },
+
+  { cat: 'Audience', e: '👏', n: 'Polite Applause', play: t => applause(t, 12, 4) },
+  { cat: 'Audience', e: '👏👏', n: 'Applause', play: t => applause(t, 45, 7) },
+  { cat: 'Audience', e: '🙌', n: 'Standing Ovation', play: t => applause(t, 140, 12, shots, 0.12) },
+  { cat: 'Audience', e: '🫱', n: 'Slow Clap', loop: (t, L) => every(L, 0.9, tt => clap(tt, L.bus)) },
+  { cat: 'Audience', e: '🗣️', n: 'Audience Murmur', loop: (t, L) => {
+      [[280, 2], [650, 3], [1100, 4]].forEach(([f, q]) => {
+        const g = G(L.bus, 0.15); loopNoise(t, L).connect(F('bandpass', f, q)).connect(g);
+        every(L, 0.18, tt => g.gain.linearRampToValueAtTime(0.06 + Math.random() * 0.3, tt + 0.18));
+      });
+    } },
+
+  { cat: 'Suspense & Drama', e: '🌑', n: 'Suspense Drone', loop: (t, L) => {
+      const inner = G(L.bus, 0.0001); inner.gain.setValueAtTime(0.0001, t); inner.gain.exponentialRampToValueAtTime(0.35, t + 3);
+      const lp = F('lowpass', 320, 4); lp.connect(inner);
+      loopOsc('sine', 0.07, t, L).connect(G(lp.frequency, 220));
+      [55, 55.3, 82.4, 110.2].forEach(f => loopOsc('sawtooth', f, t, L).connect(lp));
+      const hi = G(inner, 0.03); const trem = loopOsc('sine', 5.5, t, L); trem.connect(G(hi.gain, 0.02));
+      [1318.5, 1396.9].forEach(f => loopOsc('sine', f, t, L).connect(hi));
+    } },
+  { cat: 'Suspense & Drama', e: '📈', n: 'Tension Rise', play: (t, d = shots) => {
+      const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 4); g.gain.setValueAtTime(0.0001, t + 4.02); g.connect(d);
+      const lp = F('lowpass', 300, 3); lp.frequency.exponentialRampToValueAtTime(6000, t + 4); lp.connect(g);
+      [110, 116.5, 164.8, 220.5].forEach(f => { const o = O('sawtooth', f, t, 4.02); o.frequency.exponentialRampToValueAtTime(f * 4, t + 4); o.connect(lp); });
+      timpani(t + 4.05, 50, d, 1); cymbal(t + 4.05, d, 0.5);
+    } },
+  { cat: 'Suspense & Drama', e: '😱', n: 'Dun Dun Dunnn', play: (t, d = shots) => {
+      [[0, 220, 0.3], [0.42, 207.65, 0.3], [0.84, 174.6, 2.2]].forEach(([o, f, dur]) => {
+        brass(t + o, f, dur, d, 0.2); brass(t + o, f / 2, dur, d, 0.18, 6); timpani(t + o, f / 4, d, 0.8);
+      });
+      cymbal(t + 0.84, d, 0.25, 2.5);
+    } },
+  { cat: 'Suspense & Drama', e: '👻', n: 'Horror Stinger', play: (t, d = shots) => {
+      const lp = F('lowpass', 4000); lp.connect(envG(d, t, 0.005, 0.28, 2.5));
+      for (let i = 0; i < 8; i++) O('sawtooth', 300 + Math.random() * 1100, t, 2.6).connect(lp);
+      const s = O('sine', 1800, t, 2.2); s.frequency.linearRampToValueAtTime(2500, t + 2);
+      const v = O('sine', 9, t, 2.2); v.connect(G(s.frequency, 90)); s.connect(envG(d, t, 0.01, 0.12, 2));
+      timpani(t, 40, d, 1); flashScreen(t, 0.5, '#8a0010');
+    } },
+  { cat: 'Suspense & Drama', e: '💥', n: 'Dramatic Hit', play: (t, d = shots) => {
+      timpani(t, 48, d, 1); brass(t, 110, 1.4, d, 0.25); brass(t, 164.8, 1.4, d, 0.18); cymbal(t, d, 0.5);
+    } },
+  { cat: 'Suspense & Drama', e: '❤️', n: 'Heartbeat', loop: (t, L) => every(L, 0.95, tt => { thump(tt, 1, L.bus); thump(tt + 0.24, 0.7, L.bus); }) },
+  { cat: 'Suspense & Drama', e: '🕰️', n: 'Clock Ticking', loop: (t, L) => every(L, 1, (tt, n) => {
+      const f = n % 2 ? 2300 : 3100;
+      N(tt, 0.03).connect(F('bandpass', f, 8)).connect(envG(L.bus, tt, 0.001, 1.4, 0.04));
+      O('sine', f / 3, tt, 0.03).connect(envG(L.bus, tt, 0.001, 0.15, 0.025));
+    }) },
+
+  { cat: 'Stage & Percussion', e: '🥁', n: 'Drum Roll', loop: (t, L) => every(L, 1 / 24, tt => snare(tt, L.bus, 0.16 + Math.random() * 0.07)) },
+  { cat: 'Stage & Percussion', e: '🎉', n: 'Drum Roll + Crash', play: (t, d = shots) => {
+      for (let i = 0; i < 72; i++) snare(t + i / 24, d, 0.05 + 0.25 * (i / 72) + Math.random() * 0.03);
+      cymbal(t + 3.05, d, 0.6); timpani(t + 3.05, 55, d, 0.9);
+    } },
+  { cat: 'Stage & Percussion', e: '🔔', n: 'Cymbal Crash', play: t => cymbal(t, shots, 0.6, 3.5) },
+  { cat: 'Stage & Percussion', e: '🪘', n: 'Gong', play: (t, d = shots) => {
+      [[1, 1, 8], [1.47, 0.6, 6], [2.09, 0.5, 5], [2.56, 0.4, 4], [3.2, 0.3, 3], [4.1, 0.25, 2.5], [5.4, 0.15, 2]]
+        .forEach(([r, a, dec]) => O('sine', 80 * r * (1 + (Math.random() - 0.5) * 0.004), t, dec + 0.1).connect(envG(d, t, 0.02, 0.25 * a, dec)));
+      N(t, 4).connect(F('bandpass', 1500, 1)).connect(envG(d, t, 0.4, 0.05, 3.5));
+      N(t, 0.12).connect(F('lowpass', 600)).connect(envG(d, t, 0.002, 0.5, 0.1));
+    } },
+  { cat: 'Stage & Percussion', e: '⛪', n: 'Church Bell', play: (t, d = shots) => {
+      for (const o of [0, 2.2, 4.4])
+        [[0.5, 0.6, 6], [1, 1, 5], [1.19, 0.5, 3.5], [1.5, 0.4, 3], [2, 0.4, 2.5], [2.5, 0.25, 2], [3, 0.2, 1.5], [4.2, 0.15, 1]]
+          .forEach(([r, a, dec]) => O('sine', 196 * r, t + o, dec + 0.1).connect(envG(d, t + o, 0.003, 0.2 * a, dec)));
+    } },
+  { cat: 'Stage & Percussion', e: '🚪', n: 'Knock Knock', play: (t, d = shots) => {
+      for (const o of [0, 0.22, 0.44]) {
+        N(t + o, 0.08).connect(F('lowpass', 900)).connect(envG(d, t + o, 0.002, 1, 0.08));
+        const s = O('sine', 140, t + o, 0.12); s.frequency.exponentialRampToValueAtTime(90, t + o + 0.1); s.connect(envG(d, t + o, 0.002, 0.6, 0.1));
+      }
+    } },
+  { cat: 'Stage & Percussion', e: '🏚️', n: 'Door Creak', play: (t, d = shots) => {
+      const dur = 2, n = 64, curve = new Float32Array(n); let f = 40;
+      for (let i = 0; i < n; i++) { f = Math.min(90, Math.max(18, f + (Math.random() - 0.5) * 14)); curve[i] = f; }
+      const o = O('sawtooth', 40, t, dur); o.frequency.setValueCurveAtTime(curve, t, dur);
+      const g = sustainG(d, t, 0.15, 0.5, dur - 0.2, 0.2);
+      o.connect(F('bandpass', 1100, 6)).connect(g); o.connect(F('bandpass', 2400, 8)).connect(g);
+    } },
+  { cat: 'Stage & Percussion', e: '💨', n: 'Whoosh', play: (t, d = shots) => {
+      const bp = F('bandpass', 300, 1.5); bp.frequency.exponentialRampToValueAtTime(2500, t + 0.6); bp.frequency.exponentialRampToValueAtTime(400, t + 1.2);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.9, t + 0.6); g.gain.linearRampToValueAtTime(0, t + 1.2); g.connect(d);
+      N(t, 1.25).connect(bp).connect(g);
+    } },
+
+  { cat: 'Comedy', e: '😂', n: 'Rimshot', play: (t, d = shots) => { snare(t, d, 0.5); tom(t + 0.15, 110, d); snare(t + 0.32, d, 0.3); cymbal(t + 0.33, d, 0.4, 1.4); } },
+  { cat: 'Comedy', e: '🎺', n: 'Ta-Da Fanfare', play: (t, d = shots) => {
+      [[0, 523.25, 0.12], [0.13, 659.25, 0.12], [0.26, 783.99, 0.12], [0.39, 1046.5, 1.2]].forEach(([o, f, dur]) => { brass(t + o, f, dur, d, 0.14); brass(t + o, f / 2, dur, d, 0.12); });
+      cymbal(t + 0.39, d, 0.35, 2);
+    } },
+  { cat: 'Comedy', e: '🎷', n: 'Sad Trombone', play: (t, d = shots) => {
+      [[0, 293.66, 0.45], [0.5, 277.18, 0.45], [1, 261.63, 0.45], [1.5, 246.94, 1.6]].forEach(([o, f, dur], i) => {
+        const os = brass(t + o, f, dur, d, 0.22, 4);
+        if (i === 3) { const v = O('sine', 5, t + o, dur); const depth = ac.createGain(); depth.gain.value = 7; v.connect(depth); os.forEach(x => depth.connect(x.frequency)); }
+      });
+    } },
+  { cat: 'Comedy', e: '🤸', n: 'Boing', play: (t, d = shots) => {
+      const o = O('sine', 170, t, 1); const l = O('sine', 14, t, 1);
+      const dg = ac.createGain(); dg.gain.setValueAtTime(90, t); dg.gain.exponentialRampToValueAtTime(1, t + 0.9);
+      l.connect(dg).connect(o.frequency); o.connect(envG(d, t, 0.005, 0.5, 0.9));
+    } },
+];
+
+// ================= UI =================
+const KEYS = '1234567890qwertyuiopasdfghjklzxcvbnm';
+const board = document.getElementById('board'), playingEl = document.getElementById('playing');
+const active = new Map(); // sound -> stop fn
+let cat = null, grid;
+SOUNDS.forEach((s, i) => {
+  if (s.cat !== cat) {
+    cat = s.cat;
+    const h = document.createElement('h2'); h.textContent = cat; board.appendChild(h);
+    grid = document.createElement('div'); grid.className = 'grid'; board.appendChild(grid);
+  }
+  s.key = KEYS[i];
+  const b = document.createElement('button'); b.className = 'pad'; b.type = 'button';
+  b.innerHTML = `<span class="k">${s.key.toUpperCase()}</span>${s.loop ? '<span class="l">loop</span>' : ''}<span class="e">${s.e}</span><span class="n">${s.n}</span>`;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); trigger(s); });
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(s); } });
+  s.el = b; grid.appendChild(b);
+});
+function trigger(s) {
+  const t = A();
+  if (s.loop) {
+    if (active.has(s)) { active.get(s)(); active.delete(s); s.el.classList.remove('on'); }
+    else {
+      const bus = ac.createGain(); bus.gain.setValueAtTime(0.0001, t); bus.gain.exponentialRampToValueAtTime(1, t + 0.3); bus.connect(master);
+      const L = { bus, nodes: [], timers: [] };
+      s.loop(t, L);
+      active.set(s, () => {
+        const n = ac.currentTime;
+        bus.gain.cancelScheduledValues(n); bus.gain.setValueAtTime(Math.max(0.0001, bus.gain.value), n); bus.gain.exponentialRampToValueAtTime(0.0001, n + 0.8);
+        L.timers.forEach(clearInterval);
+        setTimeout(() => { L.nodes.forEach(x => { try { x.stop(); } catch (e) {} }); bus.disconnect(); }, 1000);
+      });
+      s.el.classList.add('on');
+    }
+    updatePlaying();
+  } else {
+    s.play(t);
+    s.el.classList.add('hit'); setTimeout(() => s.el.classList.remove('hit'), 150);
+  }
+}
+function stopAll() {
+  if (!ac) return;
+  active.forEach(stop => stop()); active.clear();
+  SOUNDS.forEach(s => s.el.classList.remove('on'));
+  const old = shots, n = ac.currentTime;
+  old.gain.setValueAtTime(old.gain.value, n); old.gain.linearRampToValueAtTime(0, n + 0.3);
+  setTimeout(() => old.disconnect(), 400);
+  shots = G(master);
+  updatePlaying();
+}
+function updatePlaying() {
+  playingEl.textContent = active.size ? 'Looping: ' + [...active.keys()].map(s => s.n).join(', ') : '';
+}
+document.getElementById('stopAll').onclick = stopAll;
+addEventListener('keydown', e => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') return stopAll();
+  const s = SOUNDS.find(x => x.key === e.key.toLowerCase());
+  if (s && document.activeElement?.tagName !== 'INPUT') { e.preventDefault(); trigger(s); }
+});
+</script>
+</body>
+</html>
