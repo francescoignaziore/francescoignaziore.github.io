@@ -65,7 +65,16 @@
 // ================= AUDIO CORE =================
 let ac, master, shots, NB;
 const volEl = document.getElementById('vol'), flashEl = document.getElementById('flash');
+// play even when an iPhone's silent switch is on
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+// keep the screen awake during the show
+let wakeLock = null;
+async function keepAwake() {
+  try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.onrelease = () => wakeLock = null; } } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ac) keepAwake(); });
 function A() {
+  keepAwake();
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     const comp = ac.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4;
