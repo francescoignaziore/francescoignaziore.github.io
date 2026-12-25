@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chi ha preso la torta?</title>
+<meta name="description" content="Un dialogo in italiano di livello B1 per tre persone, da leggere sul cellulare.">
+<meta name="theme-color" content="#ffd52e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd52e'/%3E%3Cpath d='M5 21 27 12v9z' fill='%23fff6d0'/%3E%3Cpath d='M5 21h22v5H5z' fill='%23c98434'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--lemon:#ffd52e;--bark:#241c06;
+--bg:light-dark(#fff,#1a1811);--ink:light-dark(#1d1a12,#f4f0e2);--soft:light-dark(#625c4c,#b9b29c);
+--g:light-dark(#b3231b,#ff9a8c);--m:light-dark(#1d4bb0,#9dbdff);--s:light-dark(#0a6b4b,#7fd9b2);
+--gb:light-dark(#ffe6e1,#43211c);--mb:light-dark(#e2ebff,#1d2b4a);--sb:light-dark(#dcf4e8,#15382b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+header,footer{background:var(--lemon);color:var(--bark)}
+.in{max-width:680px;margin:auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header{overflow:hidden}
+header .in{padding-top:max(30px,env(safe-area-inset-top))}
+h1{margin:0;font:400 clamp(44px,13vw,76px)/1 Shrikhand,Georgia,serif;text-wrap:balance}
+header p{margin:14px 0 0;max-width:32em}
+.pic{display:block;width:100%;max-width:520px;margin:18px auto 0}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid light-dark(#e4dfd0,#3a3628)}
+nav .in{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px}
+nav span{font-size:16px;color:var(--soft);margin-right:auto}
+button{font:700 16px/1 inherit;font-family:inherit;color:var(--c);background:var(--b);border:2px solid transparent;border-radius:24px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+#bar{position:absolute;left:0;bottom:-2px;height:4px;width:100%;background:var(--lemon);transform:scaleX(0);transform-origin:0 0}
+.g{--c:var(--g);--b:var(--gb)}.m{--c:var(--m);--b:var(--mb)}.s{--c:var(--s);--b:var(--sb)}
+section{padding-top:44px}
+h2{margin:0;font:400 29px/1.15 Shrikhand,Georgia,serif;text-wrap:balance}
+.dir{margin:10px 0 22px;color:var(--soft);font-style:italic}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li{display:grid;grid-template:auto 1fr/48px minmax(0,1fr);column-gap:10px;align-items:start;margin-right:10%}
+li svg{width:48px;height:48px;border-radius:50%;grid-area:1/1}
+li i{grid-area:2/1;font:14px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--soft);text-align:center;margin-top:5px}
+li p{grid-area:1/2/3/3;margin:0;background:var(--b);border-radius:4px 20px 20px 20px;padding:10px 16px 13px;justify-self:start}
+li b{display:block;color:var(--c);font-size:16px}
+li.io{grid-template-columns:minmax(0,1fr) 48px;margin:0 0 0 10%}
+li.io svg{grid-area:1/2}li.io i{grid-area:2/2}
+li.io p{grid-area:1/1/3/2;justify-self:end;background:var(--c);color:var(--bg);border-radius:20px 4px 20px 20px}
+li.io b{color:inherit}
+footer{margin-top:56px}
+footer .in{padding-top:34px;padding-bottom:max(38px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+footer strong{font:400 40px/1 Shrikhand,Georgia,serif}
+footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--bark);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+@media(max-width:359px){nav span{display:none}nav .in{justify-content:space-between}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="g" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#ff8f7d"/><path d="M8 30c-4-6 0-12 3-13 0-7 7-11 13-10 7-2 13 4 13 10 4 2 6 8 3 13 0 6-6 8-9 7H17c-4 1-9-2-9-7z" fill="#7a2f16"/><path d="M11 48c1-8 6-11 13-11s12 3 13 11z" fill="#fff"/><path d="M20 32h8v7c-2 3-6 3-8 0z" fill="#e2a47c"/><ellipse cx="24" cy="25" rx="9" ry="10.500" fill="#f6c19c"/><path d="M14 22c1-8 7-10 11-9 5 0 9 4 9 9-5 0-9-2-11-5-2 3-5 5-9 5z" fill="#7a2f16"/><circle cx="20.500" cy="25" r="1.400" fill="#241c06"/><circle cx="27.500" cy="25" r="1.400" fill="#241c06"/><path d="M18.500 21.500l3.500 1M29.500 21.500l-3.500 1" stroke="#241c06" stroke-width="1.200" stroke-linecap="round"/><ellipse cx="24" cy="31" rx="2" ry="2.300" fill="#8c2018"/></symbol>
+<symbol id="m" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#86acf7"/><path d="M10 48c1-8 6-11 14-11s13 3 14 11z" fill="#2c55b5"/><path d="M15 39v9M21 37.500V48M27 37.500V48M33 39v9" stroke="#dfe9ff" stroke-width="1.500"/><path d="M20 32h8v6c-2 3-6 3-8 0z" fill="#c98e63"/><ellipse cx="24" cy="25" rx="9.500" ry="10.500" fill="#e5ae82"/><path d="M14 23l-2-7 4 1-1-6 5 3 1-6 4 5 4-5 1 6 5-2-2 5 3 1-3 6c-1-4-3-6-5-6-4 1-8 1-10 0-2 1-4 2-4 5z" fill="#3a2614"/><path d="M18.500 25.500q2 1.500 4 0M25.500 25.500q2 1.500 4 0" stroke="#241c06" stroke-width="1.500" fill="none" stroke-linecap="round"/><path d="M20.500 30.500q3.500 3 7 0" stroke="#241c06" stroke-width="1.500" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="s" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#6fd0a6"/><path d="M33 14c8 0 9 9 6 17-3-2-6-6-7-10z" fill="#17120f"/><path d="M11 48c1-8 6-11 13-11s12 3 13 11z" fill="#0a6b4b"/><path d="M20 32h8v6c-2 3-6 3-8 0z" fill="#8f5a37"/><ellipse cx="24" cy="25" rx="9" ry="10.500" fill="#b57a4f"/><path d="M14 23c-1-9 5-13 10-13s11 4 10 13c-1-4-4-6-10-6s-9 2-10 6z" fill="#17120f"/><path d="M14.200 20c2-4 5-5 9.800-5s7.800 1 9.800 5" stroke="#ffd52e" stroke-width="2.600" fill="none"/><circle cx="20.500" cy="25" r="1.400" fill="#17120f"/><circle cx="27.500" cy="25" r="1.400" fill="#17120f"/><path d="M20 29.500q4 4.500 8 0z" fill="#fff"/></symbol>
+</svg>
+
+<header id="inizio">
+<div class="in">
+<h1>Chi ha preso la torta?</h1>
+<p>Dialogo a tre voci, livello B1. Giulia, Marco e Samira abitano insieme. Una mattina, dal frigorifero sparisce una torta.</p>
+</div>
+<svg class="pic" viewBox="0 0 400 290" role="img" aria-label="Un frigorifero aperto con un piatto vuoto, qualche briciola e un limone. Sulla porta c’è un biglietto; accanto c’è un ombrello verde.">
+<defs><linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe6ee"/></linearGradient><clipPath id="lc"><ellipse cx="150" cy="212" rx="24" ry="17"/></clipPath></defs>
+<path d="M0 262h400v28H0z" fill="#eeb80f"/>
+<path d="M48 268h316l24 12H30z" fill="#cf9a06"/>
+<rect x="48" y="8" width="196" height="264" rx="16" fill="#d8402f"/>
+<path d="M48 24a16 16 0 0 1 16-16h12v264H64a16 16 0 0 1-16-16z" fill="#b02c1e"/>
+<rect x="66" y="24" width="164" height="232" rx="8" fill="url(#in)"/>
+<path d="M66 32a8 8 0 0 1 8-8h8v232h-8a8 8 0 0 1-8-8z" fill="#b3d3de"/>
+<circle cx="148" cy="38" r="8" fill="#fff3b0"/>
+<path d="M66 142h164v7H66zM66 229h164v5H66z" fill="#8fb9c7"/>
+<ellipse cx="150" cy="140" rx="62" ry="5" fill="#a9ccd8"/>
+<path d="M136 126h28l8 14h-44z" fill="#e9e4da"/><path d="M152 126h12l8 14h-18z" fill="#c9c2b4"/>
+<ellipse cx="150" cy="120" rx="66" ry="11" fill="#cdc6b8"/><ellipse cx="150" cy="117" rx="66" ry="11" fill="#fffdf6"/><ellipse cx="150" cy="117" rx="50" ry="7" fill="#efe9dc"/>
+<g fill="#c07a2b"><path d="M122 115l7-3 5 4-6 3zM146 118l5-3 6 2-4 4zM170 114l4-2 4 3-5 2z"/><circle cx="139" cy="114" r="1.800"/><circle cx="163" cy="119" r="1.600"/><circle cx="184" cy="118" r="1.700"/><circle cx="113" cy="118" r="1.500"/><circle cx="201" cy="138" r="2"/><circle cx="209" cy="139" r="1.400"/></g>
+<ellipse cx="154" cy="229" rx="28" ry="3" fill="#9cc3d0"/>
+<ellipse cx="150" cy="212" rx="24" ry="17" fill="#ffd52e"/><path d="M172 208l9 3-8 6zM128 208l-6 4 6 4z" fill="#ffd52e"/><path d="M120 218q30 14 60-8v24h-60z" fill="#e6a90c" clip-path="url(#lc)"/><path d="M137 205q6-6 14-6" stroke="#fff6c9" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+<path d="M244 14l84-6q10 0 10 10v256q0 10-10 9l-84-14z" fill="#ec5441"/><path d="M244 14l12-1v258l-12-2z" fill="#b02c1e"/><path d="M328 8q10 0 10 10v256q0 10-10 9z" fill="#ff8573"/>
+<rect x="312" y="112" width="8" height="62" rx="4" fill="#fbe9e4"/><path d="M317 112h3v62h-3z" fill="#cbb3ad"/>
+<g transform="rotate(-5 284 78)"><path d="M262 52h46v50h-46z" fill="#a62618" opacity=".55"/><path d="M259 48h46v50h-46z" fill="#fff3a6"/><path d="M266 62h30M266 72h32M266 82h18" stroke="#5b4a10" stroke-width="2.600" stroke-linecap="round"/><circle cx="282" cy="50" r="5" fill="#1d4bb0"/></g>
+<g transform="rotate(8 372 180)"><path d="M368 92h5v26h-5z" fill="#6b4418"/><path d="M370.500 116c12 34 14 74 5 128h-9c-9-54-8-94 4-128z" fill="#0f8a60"/><path d="M370.500 116c12 34 14 74 5 128h-5z" fill="#0a6b4b"/><path d="M369 242h4v20h-4z" fill="#6b4418"/><path d="M370.500 94c0-14-18-14-18-1" fill="none" stroke="#6b4418" stroke-width="5.500" stroke-linecap="round"/><path d="M361 178h20v6h-20z" fill="#ffd52e"/></g>
+</svg>
+</header>
+
+<nav aria-label="Scegli la tua parte"><div class="in"><span>Io leggo</span>
+<button type="button" class="g" id="parte-g" aria-pressed="false">Giulia</button>
+<button type="button" class="m" id="parte-m" aria-pressed="false">Marco</button>
+<button type="button" class="s" id="parte-s" aria-pressed="false">Samira</button>
+</div><div id="bar"></div></nav>
+
+<main class="in">
+<section aria-labelledby="scena1">
+<h2 id="scena1">Scena 1. Il frigorifero è vuoto</h2>
+<p class="dir">Sabato mattina, in cucina. Giulia apre il frigorifero e resta a bocca aperta.</p>
+<ol start="1">
+<li class="g"><i>1</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Ragazzi, venite subito in cucina! È successa una cosa terribile.</p></li>
+<li class="m"><i>2</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Che c’è? Stavo ancora dormendo! Sono solo le dieci.</p></li>
+<li class="s"><i>3</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Giulia, stai bene? Sei tutta rossa.</p></li>
+<li class="g"><i>4</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>No, non sto bene. La mia torta al limone non c’è più!</p></li>
+<li class="m"><i>5</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Quale torta?</p></li>
+<li class="g"><i>6</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Quella che ho fatto ieri sera. Ci ho messo tre ore! Stasera vado a cena dai genitori di Paolo e volevo portarla.</p></li>
+<li class="s"><i>7</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Ah, è la prima volta che li incontri, vero?</p></li>
+<li class="g"><i>8</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Sì, e sono già abbastanza nervosa. Ieri sera la torta era qui, nel frigorifero. Adesso c’è solo un limone.</p></li>
+<li class="m"><i>9</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Be’, puoi sempre portare il limone.</p></li>
+<li class="g"><i>10</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Marco, non è divertente!</p></li>
+</ol>
+</section>
+<section aria-labelledby="scena2">
+<h2 id="scena2">Scena 2. Le domande</h2>
+<p class="dir">Giulia si siede al tavolo e guarda gli altri due. Marco è ancora in pigiama.</p>
+<ol start="11">
+<li class="g"><i>11</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Allora, cominciamo da te. A che ora sei tornato ieri notte?</p></li>
+<li class="m"><i>12</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Verso l’una. Ero a una festa con i miei colleghi.</p></li>
+<li class="g"><i>13</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>E avevi fame, immagino.</p></li>
+<li class="m"><i>14</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Un po’, sì. Ho aperto il frigorifero e ho visto la torta. Era bellissima.</p></li>
+<li class="s"><i>15</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Marco… l’hai mangiata tu?</p></li>
+<li class="m"><i>16</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>No, ve lo giuro! Ho mangiato soltanto un po’ di formaggio.</p></li>
+<li class="s"><i>17</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Il mio formaggio?</p></li>
+<li class="m"><i>18</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Ehm… può darsi. Te lo ricompro oggi, promesso.</p></li>
+<li class="g"><i>19</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Del formaggio parliamo dopo. Perché hai delle briciole sul pigiama?</p></li>
+<li class="m"><i>20</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Sono di pane! Secondo me dovresti fare la poliziotta.</p></li>
+<li class="g"><i>21</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>E tu, Samira? Stamattina ti sei alzata presto.</p></li>
+<li class="s"><i>22</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Sì, alle sette, perché volevo andare a correre.</p></li>
+<li class="g"><i>23</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>E la torta c’era ancora?</p></li>
+<li class="s"><i>24</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Certo che c’era. L’ho portata alla signora Pina, come hai chiesto tu.</p></li>
+<li class="g"><i>25</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Che cosa hai fatto?!</p></li>
+<li class="m"><i>26</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Avete sentito? Io sono innocente!</p></li>
+</ol>
+</section>
+<section aria-labelledby="scena3">
+<h2 id="scena3">Scena 3. Il biglietto</h2>
+<p class="dir">Samira prende un biglietto giallo dalla porta del frigorifero e lo mostra a Giulia.</p>
+<ol start="27">
+<li class="s"><i>27</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Scusa, ma c’era questo biglietto: «Per la signora Pina del terzo piano. Grazie! Giulia».</p></li>
+<li class="g"><i>28</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Oh no. Il biglietto era per l’ombrello!</p></li>
+<li class="m"><i>29</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Quale ombrello?</p></li>
+<li class="g"><i>30</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Quello verde, vicino alla porta. La signora Pina me l’ha prestato martedì, quando pioveva.</p></li>
+<li class="s"><i>31</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Ma allora perché il biglietto era sul frigorifero?</p></li>
+<li class="g"><i>32</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Perché ieri sera ero stanca e l’ho attaccato lì. Pensavo di spostarlo dopo, ma me ne sono dimenticata.</p></li>
+<li class="m"><i>33</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Quindi la colpevole sei tu. Caso risolto!</p></li>
+<li class="s"><i>34</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Mi dispiace tanto, Giulia. Se vuoi, ti aiuto a fare un’altra torta.</p></li>
+<li class="g"><i>35</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>No, scusatemi voi. Vi ho accusati e non avevate fatto niente di male.</p></li>
+<li class="m"><i>36</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Be’, il formaggio l’ho mangiato davvero.</p></li>
+<li class="s"><i>37</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Aspettate, mi è arrivato un messaggio. È la signora Pina!</p></li>
+<li class="g"><i>38</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Che cosa dice? Leggilo!</p></li>
+<li class="s"><i>39</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>«La torta è buonissima! Ne ho mangiata solo una fetta. Venite a prendere un caffè, così la finiamo insieme?»</p></li>
+<li class="m"><i>40</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Io sono già pronto.</p></li>
+<li class="g"><i>41</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Marco, sei in pigiama!</p></li>
+<li class="m"><i>42</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>E allora? La signora Pina mi conosce bene.</p></li>
+<li class="s"><i>43</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>E per stasera come facciamo?</p></li>
+<li class="g"><i>44</i><svg aria-hidden="true"><use href="#g"/></svg><p><b>Giulia</b>Quando torniamo, prepariamo un’altra torta tutti insieme. Un limone ce l’abbiamo già.</p></li>
+<li class="m"><i>45</i><svg aria-hidden="true"><use href="#m"/></svg><p><b>Marco</b>Sì, ma questa volta niente biglietti!</p></li>
+<li class="s"><i>46</i><svg aria-hidden="true"><use href="#s"/></svg><p><b>Samira</b>Giulia, aspetta! Non dimenticare l’ombrello!</p></li>
+</ol>
+</section>
+</main>
+
+<footer><div class="in"><strong>Fine</strong><a href="#inizio">Torna all’inizio</a></div></footer>
+<script>
+{
+const buttons=[...document.querySelectorAll('nav button')],lines=[...document.querySelectorAll('li')],bar=document.getElementById('bar');
+// Tap a name: that character's lines move to the right, like your own messages in a chat. Tap again to undo.
+for(const b of buttons)b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  for(const x of buttons)x.setAttribute('aria-pressed',String(on&&x===b));
+  for(const l of lines)l.classList.toggle('io',on&&l.classList.contains(b.className));
+});
+const progress=()=>{const h=document.documentElement;bar.style.transform=`scaleX(${Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))})`};
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+}
+</script>
+</body>
+</html>
