@@ -72,6 +72,8 @@ li.io b{color:inherit}li.io .note{margin:8px -58px 0 0}
 footer{margin-top:56px}
 footer .in{padding-top:34px;padding-bottom:max(38px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 footer button{color:inherit;background:none;border-color:var(--bark);min-height:48px}
+.fonte{flex-basis:100%;margin:0;font-size:14px;line-height:1.45}
+footer .fonte a{display:inline;min-height:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline}
 footer strong{font:400 40px/1 Shrikhand,Georgia,serif}
 footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--bark);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
 @media(max-width:359px){nav span{display:none}nav .in{justify-content:space-between}}
@@ -186,7 +188,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;b
 </section>
 </main>
 
-<footer><div class="in"><strong>Fin</strong><a lang="it" href="#inizio">Torna all’inizio</a><button type="button" lang="it" id="cancella" hidden>Cancella le mie registrazioni</button></div></footer>
+<footer><div class="in"><strong>Fin</strong><a lang="it" href="#inizio">Torna all’inizio</a><button type="button" lang="it" id="cancella" hidden>Cancella le mie registrazioni</button><p class="fonte" lang="it">Voci sintetiche. La voce di Julia e Samira è creata con il corpus <a href="https://doi.org/10.7488/ds/75">Sharvard</a> di V. Aubanel, M. L. García Lecumberri e M. Cooke (2014), licenza <a href="https://creativecommons.org/licenses/by/3.0/deed.it">CC BY 3.0</a>.</p></div></footer>
 <script>
 {
 const buttons=[...document.querySelectorAll('nav button')],lines=[...document.querySelectorAll('li')],bar=document.getElementById('bar');
