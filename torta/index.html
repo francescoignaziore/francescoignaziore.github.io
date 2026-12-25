@@ -37,7 +37,7 @@ section{padding-top:44px}
 h2{margin:0;font:400 29px/1.15 Shrikhand,Georgia,serif;text-wrap:balance}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 li{display:grid;grid-template:auto 1fr/48px minmax(0,1fr);column-gap:10px;align-items:start}
-li svg{width:48px;height:48px;border-radius:50%;grid-area:1/1}
+li>svg{width:48px;height:48px;border-radius:50%;grid-area:1/1}
 li i{grid-area:2/1;font:14px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--soft);text-align:center;margin-top:5px}
 li details{grid-area:1/2/3/3}
 summary{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -57,12 +57,21 @@ li .note{margin-left:-58px}
 .note p{margin:0 0 16px}
 dl{margin:0}dt{font-weight:700;color:var(--c)}dd{margin:0 0 12px}dd:last-child{margin:0}
 em{font-style:italic}
+.voz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 8px}
+.voz button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:70px;padding:8px 2px;border-radius:14px;font-size:15px;background:var(--bg);color:var(--ink)}
+.voz svg{width:24px;height:24px;fill:currentColor}
+.voz button:disabled{opacity:.45;cursor:default}
+.voz .on{background:var(--ink);color:var(--bg)}
+.voz .rec{background:#c4261d;color:#fff}
+.note .stato{font-size:15px;color:var(--soft)}
+li.fatta i{font-weight:700;color:var(--c)}li.fatta i::before{content:"✓ "}
 li.io{grid-template-columns:minmax(0,1fr) 48px}
-li.io svg{grid-area:1/2}li.io i{grid-area:2/2}li.io details{grid-area:1/1/3/2}
+li.io>svg{grid-area:1/2}li.io i{grid-area:2/2}li.io details{grid-area:1/1/3/2}
 li.io summary{margin-left:auto;background:var(--c);color:var(--bg);border-radius:20px 4px 20px 20px}
 li.io b{color:inherit}li.io .note{margin:8px -58px 0 0}
 footer{margin-top:56px}
 footer .in{padding-top:34px;padding-bottom:max(38px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+footer button{color:inherit;background:none;border-color:var(--bark);min-height:48px}
 footer strong{font:400 40px/1 Shrikhand,Georgia,serif}
 footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--bark);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
 @media(max-width:359px){nav span{display:none}nav .in{justify-content:space-between}}
@@ -79,7 +88,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;b
 <header id="inizio">
 <div class="in">
 <h1>¿Quién se ha llevado la tarta?</h1>
-<p lang="it">Dialogo in spagnolo a tre voci, livello B1. Tocca una battuta per aprire la traduzione e l’analisi grammaticale.</p>
+<p lang="it">Dialogo in spagnolo a tre voci, livello B1. Tocca una battuta per ascoltarla, registrare la tua voce e aprire traduzione e grammatica.</p>
 </div>
 <svg class="pic" viewBox="0 0 400 290" role="img" lang="it" aria-label="Un frigorifero aperto con un piatto vuoto, qualche briciola e un limone. Sulla porta c’è un biglietto; accanto c’è un ombrello verde.">
 <defs><linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe6ee"/></linearGradient><clipPath id="lc"><ellipse cx="150" cy="212" rx="24" ry="17"/></clipPath></defs>
@@ -177,7 +186,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;b
 </section>
 </main>
 
-<footer><div class="in"><strong>Fin</strong><a lang="it" href="#inizio">Torna all’inizio</a></div></footer>
+<footer><div class="in"><strong>Fin</strong><a lang="it" href="#inizio">Torna all’inizio</a><button type="button" lang="it" id="cancella" hidden>Cancella le mie registrazioni</button></div></footer>
 <script>
 {
 const buttons=[...document.querySelectorAll('nav button')],lines=[...document.querySelectorAll('li')],bar=document.getElementById('bar');
@@ -189,6 +198,106 @@ for(const b of buttons)b.addEventListener('click',()=>{
 });
 const progress=()=>{const h=document.documentElement;bar.style.transform=`scaleX(${Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))})`};
 addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);document.addEventListener('toggle',progress,true);progress();
+}
+{
+// Pronunciation: a Spanish model voice (the phone's own), a recorder and a player for each line.
+// Recordings never leave the device: they are kept in memory and in this browser's IndexedDB.
+const ICON={ascolta:'M4 9h4l5-4v14l-5-4H4zM16 8a5.6 5.6 0 0 1 0 8l1.500 1.500a7.700 7.700 0 0 0 0-11z',registra:'M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zM5 11h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.900V21h-2v-3.100A7 7 0 0 1 5 11z',mia:'M7 4l13 8-13 8z',ferma:'M6 6h12v12H6z'};
+const NAME={ascolta:'Ascolta',registra:'Registra',mia:'La mia voce'},MAX=30;
+const voci=new Map(),panels=new Map(),player=new Audio(),tts=window.speechSynthesis,wipe=document.getElementById('cancella');
+let stop=null,owner=null,job=0,speech=null;
+
+const textOf=d=>{const s=d.querySelector('summary').cloneNode(true);s.querySelector('b')?.remove();return s.textContent.trim()};
+const show=(b,icon,text)=>{b.querySelector('path').setAttribute('d',ICON[icon]);b.querySelector('span').textContent=text};
+const idle=b=>{b.classList.remove('on','rec');show(b,b.dataset.k,NAME[b.dataset.k])};
+const session=type=>{try{if(navigator.audioSession)navigator.audioSession.type=type}catch{}}; // iPhone: speaker on, silent switch ignored
+const halt=()=>{const s=stop;stop=null;owner=null;job++;s?.()}; // ends whatever is playing or recording
+
+// --- model voice
+const pickVoice=()=>{
+  const all=tts.getVoices();if(!all.length)return undefined;
+  const score=v=>(/^es.ES/i.test(v.lang)?4:0)+(/premium|enhanced|mejorad|ottimizzat|natural|neural|siri/i.test(v.name)?3:0)+(/google|m[oó]nica|jorge|marisol|elvira/i.test(v.name)?2:0)-(/eddy|flo\b|grandm|grandp|abuel|nonn|reed|rocko|sandy|shelley/i.test(v.name)?5:0);
+  return all.filter(v=>/^es([-_]|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0]||null;
+};
+const ascolta=p=>{
+  if(p.ascolta.classList.contains('on'))return halt();
+  const busy=tts&&(tts.speaking||tts.pending);halt();
+  const voice=tts&&window.SpeechSynthesisUtterance?pickVoice():null;
+  if(voice===null)return p.say('Questo telefono non ha una voce spagnola. Prova con Safari o Chrome, oppure aggiungi lo spagnolo tra le voci nelle impostazioni.');
+  const me=job;session('playback');
+  speech=new SpeechSynthesisUtterance(p.text);speech.lang=voice?voice.lang.replace('_','-'):'es-ES';if(voice)speech.voice=voice;speech.rate=.9;
+  const fail=()=>{if(me===job){halt();p.say('La voce non è partita. Alza il volume e riprova.')}};
+  const guard=setTimeout(fail,5000);
+  speech.onstart=()=>clearTimeout(guard);
+  speech.onend=()=>{if(me===job)halt()};speech.onerror=fail;
+  owner=p.d;stop=()=>{clearTimeout(guard);idle(p.ascolta);tts.cancel()};
+  p.ascolta.classList.add('on');show(p.ascolta,'ferma','Ferma');
+  if(busy)setTimeout(()=>{if(me===job)tts.speak(speech)},80);else tts.speak(speech);
+};
+
+// --- recorder
+const why=e=>e.name==='NotAllowedError'||e.name==='SecurityError'?'Il microfono è bloccato. Consentilo per questo sito nelle impostazioni del browser, poi riprova.':e.name==='NotFoundError'?'Non trovo un microfono su questo dispositivo.':'Non riesco a registrare. Chiudi le altre app che usano il microfono e riprova.';
+const registra=async p=>{
+  if(p.registra.classList.contains('on'))return halt();
+  halt();
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return p.say('Questo browser non può registrare. Apri la pagina in Safari o Chrome.');
+  const me=job;let stream,rec;
+  p.registra.disabled=true;
+  try{session('play-and-record');stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream)}
+  catch(e){stream?.getTracks().forEach(t=>t.stop());if(me===job)session('playback');p.say(why(e));return}
+  finally{p.registra.disabled=false}
+  const off=()=>stream.getTracks().forEach(t=>t.stop());
+  if(me!==job||!p.d.open)return off();
+  const parts=[];
+  rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  rec.onstop=()=>{off();session('playback');const blob=new Blob(parts,{type:rec.mimeType||parts[0]?.type||''});blob.size?keep(p,blob):p.say('Non ho registrato niente. Riprova.')};
+  const t0=Date.now(),clock=()=>{const s=Math.floor((Date.now()-t0)/1000);show(p.registra,'ferma','Ferma 0:'+String(s).padStart(2,'0'));if(s>=MAX)halt()},tick=setInterval(clock,250);
+  owner=p.d;stop=()=>{clearInterval(tick);idle(p.registra);if(rec.state!=='inactive')rec.stop()};
+  rec.start();p.registra.classList.add('on','rec');clock();p.say('Sto registrando. Leggi la battuta, poi tocca «Ferma».');
+};
+
+// --- the student's own voice
+const mia=p=>{
+  if(p.mia.classList.contains('on'))return halt();
+  halt();const me=job;session('playback');
+  if(player.src)URL.revokeObjectURL(player.src);
+  player.src=URL.createObjectURL(voci.get(p.text));
+  player.onended=()=>{if(me===job)halt()};
+  owner=p.d;stop=()=>{player.pause();idle(p.mia)};
+  p.mia.classList.add('on');show(p.mia,'ferma','Ferma');
+  player.play().catch(()=>{if(me===job){halt();p.say('Non riesco a riprodurla. Registra di nuovo.')}});
+};
+
+// --- storage
+const db=new Promise((ok,no)=>{const r=indexedDB.open('torta-voci',1);r.onupgradeneeded=()=>r.result.createObjectStore('voci');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}).catch(()=>null);
+const store=(mode,act)=>db.then(d=>new Promise((ok,no)=>{if(!d)return no();const t=d.transaction('voci',mode),r=act(t.objectStore('voci'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)}));
+const mark=()=>{
+  for(const d of document.querySelectorAll('main details')){const has=voci.has(textOf(d));d.closest('li')?.classList.toggle('fatta',has);const p=panels.get(d);if(p)p.mia.disabled=!has}
+  wipe.hidden=!voci.size;
+};
+const keep=async(p,blob)=>{
+  voci.set(p.text,blob);mark();p.say('Fatto. Ora confronta «Ascolta» e «La mia voce».');
+  try{const data=await blob.arrayBuffer();await store('readwrite',s=>s.put({data,type:blob.type},p.text))}
+  catch{p.say('Fatto, ma la registrazione si perde se chiudi la pagina.')}
+};
+(async()=>{try{const keys=await store('readonly',s=>s.getAllKeys()),vals=await store('readonly',s=>s.getAll());keys.forEach((k,i)=>{if(!voci.has(k))voci.set(k,new Blob([vals[i].data],{type:vals[i].type}))});mark()}catch{}})();
+wipe.addEventListener('click',()=>{if(!confirm('Cancellare tutte le tue registrazioni da questo telefono?'))return;halt();voci.clear();mark();store('readwrite',s=>s.clear()).catch(()=>{})});
+
+// --- controls, built the first time a line is opened
+const build=d=>{
+  const p={d,text:textOf(d)},h=document.createElement('h3'),row=document.createElement('div'),status=document.createElement('p');
+  h.textContent='Pronuncia';row.className='voz';status.className='stato';status.setAttribute('role','status');status.textContent='La registrazione resta solo su questo telefono.';
+  p.say=t=>{status.textContent=t};
+  for(const [k,act] of Object.entries({ascolta,registra,mia})){
+    const b=p[k]=document.createElement('button');b.type='button';b.dataset.k=k;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span>';idle(b);
+    b.addEventListener('click',()=>act(p));row.append(b);
+  }
+  p.mia.disabled=!voci.has(p.text);panels.set(d,p);d.querySelector('.note').prepend(h,row,status);
+};
+document.addEventListener('toggle',e=>{const d=e.target;if(d.open){if(!panels.has(d))build(d)}else if(owner===d)halt()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+tts?.getVoices(); // some browsers load the voice list only after the first request
 }
 </script>
 </body>
