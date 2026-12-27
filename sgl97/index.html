@@ -23,8 +23,8 @@ h1{font:800 44px/1 var(--display);margin:0 auto 0 0;text-transform:uppercase}
 h1 span,#score{color:var(--sun)}
 header p{margin:0;color:var(--dim);white-space:nowrap}
 #score{font-variant-numeric:tabular-nums}
-main{display:grid;gap:18px 44px;grid-template-columns:minmax(0,1fr);justify-items:center;padding-top:20px}
-.spinner{position:relative;width:min(100%,46vh,500px);min-width:min(100%,290px);aspect-ratio:1}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:22px 0 72px}
+.spinner{position:relative;width:min(100%,52vh,560px);min-width:min(100%,290px);aspect-ratio:1}
 .spinner svg{display:block;width:100%;height:100%;border-radius:50%;background:var(--deep)}
 .spinner::before{content:"";position:absolute;z-index:1;top:-10px;left:50%;translate:-50%;border:13px solid transparent;border-top:26px solid var(--ink);border-bottom:0}
 #disc{transition:transform 4.2s cubic-bezier(.12,.68,.1,1)}
@@ -33,21 +33,25 @@ main{display:grid;gap:18px 44px;grid-template-columns:minmax(0,1fr);justify-item
 #spin{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:29%;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:var(--ink);color:var(--ground);box-shadow:0 0 0 6px var(--ground);font:800 clamp(20px,5.6vw,30px)/1 var(--display)}
 #spin:disabled{background:var(--dim)}
 #spin:focus-visible{outline-offset:-8px;outline-color:var(--ground)}
-.guess{width:100%;max-width:460px}
+.talk{width:100%;max-width:560px;text-align:center}
 #verdict{font:700 30px/1.1 var(--display);margin:0}
-#quote{margin:6px 0 0;min-height:2.9em;color:var(--dim)}
-#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:14px 0}
-#names button{padding:0 6px;background:var(--pad)}
-#names button:not(:disabled):hover{background:var(--pad-hi)}
-#names button:disabled{color:var(--dim)}
-#names .yes:disabled{background:var(--c);color:var(--ground)}
-#names .no:disabled{text-decoration:line-through;box-shadow:inset 0 0 0 2px #ff7d8a;color:var(--ink)}
+#quote{margin:6px auto 0;min-height:2.9em;max-width:46ch;color:var(--dim)}
+#bar{height:6px;max-width:260px;margin:12px auto 14px;border-radius:3px;background:var(--pad);overflow:hidden}
+#bar i{display:block;height:100%;background:var(--sun);transform:scaleX(0);transform-origin:left}
+#hear{min-width:150px}
+#hear:disabled{color:var(--dim);background:var(--pad)}
+/* The tab pokes out of the bottom edge once the sound has been heard. */
+#drawer{position:fixed;z-index:2;inset:auto 0 0;width:min(100%,560px);margin:0 auto;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+#drawer.open{transform:none}
+#tab{position:absolute;bottom:100%;left:50%;translate:-50%;min-height:54px;padding:12px 30px 8px;border-radius:18px 18px 0 0;background:var(--sun);color:var(--ground);font:700 24px/1 var(--display);touch-action:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility .32s}
+#tab::before{content:"";position:absolute;top:6px;left:50%;translate:-50%;width:34px;height:4px;border-radius:2px;background:#14213a66}
+#tab:focus-visible{outline-color:var(--ink)}
+#drawer.away #tab{transform:translateY(110%);visibility:hidden}
+#choices{background:var(--deep);border-top:4px solid var(--sun);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:8px}
+#names button{min-height:54px;padding:0 6px;background:var(--c);color:var(--ground)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.row button:disabled{color:var(--dim);background:var(--pad)}
-@media (min-width:820px){
-  main{flex:1;grid-template-columns:1.1fr 1fr;align-items:center;align-content:center}
-  .spinner{width:min(100%,74vh,500px)}
-}
+@media (prefers-reduced-motion:reduce){#drawer,#tab{transition:none}}
 </style>
 </head>
 <body>
@@ -61,12 +65,19 @@ main{display:grid;gap:18px 44px;grid-template-columns:minmax(0,1fr);justify-item
     <svg viewBox="-100 -100 200 200" aria-hidden="true"><g id="disc"></g></svg>
     <button id="spin">Gira</button>
   </div>
-  <div class="guess">
-    <div aria-live="polite"><p id="verdict">Gira la ruota, ascolta, indovina chi parla.</p><p id="quote"></p></div>
-    <div id="names"></div>
-    <div class="row"><button id="hear" disabled>Ascolta</button><button id="skip" disabled>Non lo so</button></div>
+  <div class="talk">
+    <div aria-live="polite"><p id="verdict">Gira la ruota e ascolta.</p><p id="quote"></p></div>
+    <div id="bar"><i></i></div>
+    <button id="hear" disabled>Ascolta</button>
   </div>
 </main>
+<div id="drawer" class="away">
+  <button id="tab" aria-expanded="false" aria-controls="choices">Chi parla?</button>
+  <div id="choices" inert>
+    <div id="names"></div>
+    <div class="row"><button id="again">Riascolta</button><button id="skip">Non lo so</button></div>
+  </div>
+</div>
 <script src="gioco.js"></script>
 <script src="ruota.js"></script>
 </body>
